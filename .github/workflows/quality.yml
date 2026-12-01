@@ -11,6 +11,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pr-title:
+    name: PR title (Conventional Commits)
+    # Squash-merge uses the PR title as the commit subject on main, and that
+    # subject is the only thing semantic-release reads. A non-conventional
+    # title is invisible to it: the release job goes green and ships nothing.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -euo pipefail
+          read -r -d '' PATTERN <<'EOF' || true
+          ^(feat|fix|docs|chore|refactor|test|build|ci|perf|style|revert)(\([^)]+\))?!?: .+
+          EOF
+          if ! printf '%s' "$TITLE" | grep -Eq "$PATTERN"; then
+            echo "::error title=Bad PR title::$TITLE"
+            echo "PR titles must be Conventional Commits, because they become the"
+            echo "commit subject that semantic-release reads on main:"
+            echo "  feat(S-004): complete a vocabulary lesson"
+            echo "  fix: readable label on the selected level chip"
+            echo "  chore(release): wire semantic-release"
+            echo "  docs: mark S-004 Done"
+            exit 1
+          fi
+
   quality:
     name: Lint, test, build, audit
     runs-on: ubuntu-latest
