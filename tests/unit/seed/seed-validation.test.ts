@@ -124,10 +124,30 @@ describe("seed validation", () => {
     ).not.toThrow();
   });
 
-  it("passes the real lessons.json", () => {
+  it("passes the real lessons.json, with both provenances present", () => {
     const seed = loadSeed();
     expect(seed.lessons.length).toBeGreaterThan(0);
-    expect(seed.lessons.every((lesson) => lesson.source === "sample")).toBe(true);
+
+    // This assertion used to read `every(lesson => lesson.source === "sample")`.
+    // That encoded the state of the world before S-007, when all content was
+    // placeholder, and it would have failed the moment reviewed content landed.
+    // Replaced by the two facts that must stay true in both directions: the
+    // sample lessons are still there, and reviewed content really is reviewed.
+    const sources = new Set(seed.lessons.map((lesson) => lesson.source));
+    expect(sources.has("sample")).toBe(true);
+    expect(sources.has("reviewed")).toBe(true);
+
+    const reviewed = seed.lessons.filter((lesson) => lesson.source === "reviewed");
+    expect(reviewed.length).toBeGreaterThan(0);
+    for (const lesson of reviewed) {
+      expect(lesson.words, `${lesson.slug} is reviewed`).toHaveLength(10);
+    }
+
+    // The shipped samples predate the ten-word rule and stay exempt on purpose.
+    for (const lesson of seed.lessons) {
+      if (!LEGACY_SAMPLE_SLUGS.has(lesson.slug)) continue;
+      expect(lesson.source, `${lesson.slug} is a legacy sample`).toBe("sample");
+    }
   });
 
   it("validates committed drafts with the same rules", () => {
