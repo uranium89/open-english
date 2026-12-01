@@ -28,3 +28,28 @@ bumps. Do not absorb infra work silently the way Sprint 1 did.
 ## Log
 - 2026-12-01 — Sprint 2 started. Plan reconciled from the Scrum Master's and Product
   Owner's versions; planning questions closed; S-003 handed to the Tech Lead.
+- 2026-12-01 — S-003 Done. PR #9 merged (`e790df3`), contrast follow-up #11, `main` at
+  `b647af9`, CI re-checked green on `main`, #3 closed. Sprint is 1 of 2 committed
+  stories done on day 1.
+- 2026-12-01 — S-004 gate is cleared: it can start. It is **not** dispatched from
+  here; the Product Owner owns sequencing and S-003 already took two overlapping
+  instructions, so I am not sending a third.
+- 2026-12-01 — Two process gaps found at start, recorded in `plan.md` § Release and
+  § Sizing: no release mechanism is configured at all, and no story has an estimate.
+
+## Sprint health (day 1)
+
+| Signal | Value |
+|---|---|
+| Committed stories done | 1 of 2 (S-003) |
+| Committed stories started | 1 of 2 |
+| Blockers | 0 |
+| Scope changes | 0 |
+| Defects found after Done | 1 (selected-chip contrast, fixed in #11 — found after S-003 merged, not after the sprint) |
+| Uncounted infra work used | 0 of 1 slot |
+
+The contrast bug is the one honest warning here: PR #9 was green with the axe
+`color-contrast` rule disabled, so the gate proved less than it looked. That is the
+Sprint 1 lesson repeating at a smaller scale — the check was green, the thing was
+not. Rule going forward: accessibility evidence must name which rules ran, and
+"green" with a rule disabled is not a pass.

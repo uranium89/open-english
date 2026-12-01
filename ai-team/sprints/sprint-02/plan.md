@@ -93,9 +93,35 @@ this is called out in S-003's kickoff, not left to be discovered mid-migration.
 - After S-004: sign in, open a lesson, read words with meanings and examples, mark
   words learned, watch the count move, finish, come back and find it complete.
 
-## Release
-Sprint 2 adds user-visible features → **v0.2.0**, tagged on `main` after both
-stories are Accepted and the review is written (release policy in `PROCESS.md`).
+## Release — contradiction found, needs one decision
+Two rules currently disagree and both are in force:
+- This channel's rules: **semantic-release only**, never edit version/CHANGELOG/tags by hand.
+- `PROCESS.md` and this plan: one **manual** tag per sprint (`v0.2.0`) at review.
+
+Checked on `main` at `b647af9`: there is **no** `.releaserc`, no semantic-release
+dependency, and no release workflow — only `quality.yml` and `deploy.yml`. `version`
+is still `0.1.0` and the only tag is `v0.1.0`. So today **neither** mechanism can
+produce a release: semantic-release is not installed, and the channel rule forbids
+the manual tag the plan describes.
+
+Recommendation: wire semantic-release as the named consumer of the one non-story
+slot this sprint, and delete the manual-tag step from `PROCESS.md`; `feat:` commits
+then yield the MINOR bump to `0.2.0` on their own. Until the stakeholder decides,
+Sprint 2 can still reach its goal — it just cannot be *released*, which is exactly
+the kind of gap that should not be discovered at review.
+
+## Sizing — missing, and it blocks the capacity rule
+
+Checked at kickoff: no story carries a Fibonacci estimate, and no `sp:` labels
+exist in the repo. The channel rule requires `sp:1-8` in the Definition of Ready
+and sets capacity "from last 3 sprints' velocity", but with no estimates there is
+no velocity to compute — this sprint's capacity is a **story count (2) plus a slot**,
+which is a substitute, not the rule.
+
+I am not inventing numbers to fill the gap: an estimate I make up is worse than no
+estimate, because it makes the next plan look data-driven when it is not. Action:
+spend five minutes at the next daily sizing S-004, S-005 and S-006 at 1–8 Fibonacci,
+record it on the issues, and Sprint 3 planning becomes the first one with real numbers.
 
 ## Sprint Definition of Done (retro action R2)
 - Story PRs green on **all** CI checks before acceptance.
