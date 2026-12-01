@@ -84,3 +84,37 @@ and reproduce it in a test.
 #23 (1 point) is actionable while content waits on the review loop. The A6 trigger
 from the Sprint 2 retro is therefore live: if the content batch does not clear review
 in two working days, the next sprint is cut to 2 days rather than padded.
+
+## 2026-12-01 — mid-sprint scope change (Scrum Master, as lead)
+
+**Decision:** pulled #26 (S-010, 2), #27 (S-011, 1) and #28 (S-012, 1) from Sprint 4
+into Sprint 3.
+
+**Why, in one line:** QC passed the 120-word batch but blocked promotion on those
+three, so the sprint's own Must (S-007) could not finish without them. A sprint
+whose Must is gated by backlog items planned for later is a planning inversion, not
+a capacity problem.
+
+| Before | After |
+|---|---|
+| 6 points open, 1 actionable | **10 points open** against the 12-point ceiling |
+| Must blocked by future conditions | Must unblocked once #26–#28 merge |
+
+Staying legal: 10 ≤ 12, so this is a pull inside the ceiling, not a capacity breach.
+The A6 trigger still stands — if this sprint empties in under two days, the next one
+is two days long rather than padded.
+
+Sprint 4 now holds 3 stories (#29, #30, #31 — 4 points) and will need re-planning
+when its turn comes; it no longer carries the prerequisites it assumed.
+
+## 2026-12-01 — state at the pull
+
+| Item | State |
+|---|---|
+| `main` | `4ca7cf6`, branch protection on 4 required checks |
+| Releases | v0.1.0 → **v0.3.2**, five tags, semantic-release only |
+| Open PRs | none |
+| S-005 practice | Done, released, entry points fixed in #22 |
+| S-007 content | **QC PASS** — 120 words, A1 6/6, A2 6/6; promotion blocked by #26–#28 |
+| #23 sign-up P0 | assigned to Backend Lead, no PR yet |
+| #26/#27/#28 | pulled in; dispatched this turn |
