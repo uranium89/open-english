@@ -1,0 +1,39 @@
+name: Release
+
+# Cuts a GitHub Release (and its tag) from the commit subjects on main.
+# The version comes from Conventional Commits, never from a human editing
+# package.json, CHANGELOG or tags. See ai-team/ops/release.md.
+on:
+  push:
+    branches: [main]
+
+# Two pushes in a row must not race for the same tag.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write # create the tag and the Release
+  issues: write # link released issues and comment on them
+  pull-requests: write # comment on released PRs
+
+jobs:
+  release:
+    name: semantic-release
+    runs-on: ubuntu-latest
+    steps:
+      # fetch-depth: 0 is required. A shallow clone hides the tags and the
+      # history the analyzer needs, and semantic-release then exits green
+      # having released nothing.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: semantic-release
+        run: npx semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
