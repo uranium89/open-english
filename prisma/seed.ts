@@ -72,6 +72,8 @@ async function main() {
   const prisma = new PrismaClient();
 
   try {
+    const stats = { created: 0, updated: 0, removed: 0 };
+
     for (const lesson of seed.lessons) {
       const saved = await prisma.lesson.upsert({
         where: { slug: lesson.slug },
@@ -90,16 +92,46 @@ async function main() {
         },
       });
 
-      await prisma.word.deleteMany({ where: { lessonId: saved.id } });
-      await prisma.word.createMany({
-        data: lesson.words.map((word, index) => ({
-          lessonId: saved.id,
-          term: word.term,
-          meaning: word.meaning,
-          example: word.example ?? null,
-          order: index + 1,
-        })),
+      // AC 8: words are matched by (lessonId, term) and updated in place, so
+      // word ids survive a reseed and per-user progress keeps pointing at the
+      // same rows. Deleting and re-creating would orphan WordProgress.
+      const existing = await prisma.word.findMany({
+        where: { lessonId: saved.id },
+        select: { id: true, term: true },
       });
+      const existingTerms = new Map(existing.map((word) => [word.term, word.id]));
+      const seedTerms = new Set(lesson.words.map((word) => word.term));
+
+      const stale = existing.filter((word) => !seedTerms.has(word.term));
+      if (stale.length > 0) {
+        await prisma.word.deleteMany({
+          where: { id: { in: stale.map((word) => word.id) } },
+        });
+        stats.removed += stale.length;
+      }
+
+      for (const [index, word] of lesson.words.entries()) {
+        await prisma.word.upsert({
+          where: {
+            lessonId_term: { lessonId: saved.id, term: word.term },
+          },
+          create: {
+            lessonId: saved.id,
+            term: word.term,
+            meaning: word.meaning,
+            example: word.example ?? null,
+            order: index + 1,
+          },
+          update: {
+            meaning: word.meaning,
+            example: word.example ?? null,
+            order: index + 1,
+          },
+        });
+
+        if (existingTerms.has(word.term)) stats.updated += 1;
+        else stats.created += 1;
+      }
     }
 
     const [lessonCount, wordCount, byLevel] = await Promise.all([
@@ -121,7 +153,10 @@ async function main() {
         lessons === 0 ? "0 lessons — empty on purpose" : `${lessons} lessons`;
       console.log(`  ${level}  ${label}`);
     }
-    console.log(`\nTotal in database: ${lessonCount} lessons, ${wordCount} words\n`);
+    console.log(
+      `\nWords: ${stats.created} created, ${stats.updated} updated in place, ${stats.removed} removed.`,
+    );
+    console.log(`Total in database: ${lessonCount} lessons, ${wordCount} words\n`);
 
     for (const level of counts.keys()) {
       if (!seed.levels.includes(level)) {
