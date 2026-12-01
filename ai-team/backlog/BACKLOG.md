@@ -10,7 +10,7 @@ Sprint 2 closed 2026-12-01 (6/6 points, no release). Sprint 3 open 2026-12-02 â†
 | S-002 | User can sign up and log in | Done | high | high | â€” | 5 | 1 |
 | S-003 | Browse lesson catalog by level | Done | high | low | 3.2 | 3 | 2 |
 | S-004 | Complete a vocabulary lesson | **Done** | high | low | 2.25 | 3 | 2 |
-| S-005 | Practice exercise with instant feedback | **In Progress** | medium | low | 2.0 | 3 | 3 (pulled in) |
+| S-005 | Practice exercise with instant feedback | **Done** | medium | low | 2.0 | 3 | 3 (pulled in) |
 | S-006 | Track learning progress | Ready | medium | low | 1.8 | 5 | 3 (not committed) |
 
 ## Sizing basis (2026-12-01)
