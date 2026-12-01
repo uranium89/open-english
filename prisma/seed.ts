@@ -23,12 +23,17 @@ export type SeedWord = {
   example?: string;
 };
 
+/** Persisted provenance. `draft` is an authoring state, never a database row. */
+export type SeedSource = "sample" | "reviewed";
+export type DraftSource = SeedSource | "draft";
+
 export type SeedLesson = {
   slug: string;
   title: string;
   level: string;
   description?: string;
   order?: number;
+  source: DraftSource;
   words: SeedWord[];
 };
 
@@ -79,7 +84,16 @@ export function loadSeed(path = defaultSeedPath): SeedFile {
   return validateSeed(data, path);
 }
 
-export function validateSeed(data: SeedFile, label = "seed file"): SeedFile {
+/**
+ * `allowDraft` is only for files under prisma/seed/drafts: they may say
+ * `"source": "draft"` while they are being reviewed. Promotion rewrites that
+ * to `"reviewed"`; a draft source in lessons.json is rejected.
+ */
+export function validateSeed(
+  data: SeedFile,
+  label = "seed file",
+  { allowDraft = false }: { allowDraft?: boolean } = {},
+): SeedFile {
   if (!Array.isArray(data.levels) || data.levels.length === 0) {
     throw new Error(`${label}: \`levels\` must be a non-empty array`);
   }
@@ -92,6 +106,24 @@ export function validateSeed(data: SeedFile, label = "seed file"): SeedFile {
         `${label}: lesson "${lesson.slug}" has unknown level "${lesson.level}"`,
       );
     }
+
+    if (lesson.source === undefined) {
+      throw new Error(
+        `${label}: lesson "${lesson.slug}" must declare source "sample" or "reviewed"`,
+      );
+    }
+    if (lesson.source === "draft") {
+      if (!allowDraft) {
+        throw new Error(
+          `${label}: lesson "${lesson.slug}" is still a draft and cannot enter lessons.json`,
+        );
+      }
+    } else if (lesson.source !== "sample" && lesson.source !== "reviewed") {
+      throw new Error(
+        `${label}: lesson "${lesson.slug}" has unknown source "${lesson.source}"`,
+      );
+    }
+
     if (slugs.has(lesson.slug)) {
       throw new Error(`${label}: duplicate slug "${lesson.slug}"`);
     }
@@ -185,6 +217,13 @@ export async function seedDatabase(
       const stats: SeedStats = { created: 0, updated: 0, removed: 0 };
 
       for (const lesson of seed.lessons) {
+        const source = lesson.source;
+        if (source === "draft") {
+          throw new Error(
+            `lesson "${lesson.slug}" is still a draft; validate and promote it first`,
+          );
+        }
+
         const saved = await tx.lesson.upsert({
           where: { slug: lesson.slug },
           create: {
@@ -193,12 +232,14 @@ export async function seedDatabase(
             level: lesson.level,
             description: lesson.description ?? null,
             order: lesson.order ?? 1,
+            source,
           },
           update: {
             title: lesson.title,
             level: lesson.level,
             description: lesson.description ?? null,
             order: lesson.order ?? 1,
+            source,
           },
         });
 

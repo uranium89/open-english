@@ -72,6 +72,10 @@ model Lesson {
   level       String
   description String?
   order       Int     @default(0)
+  // Provenance (S-012). "sample" is placeholder content; "reviewed" passed the
+  // CONTENT.md checklist. The seed must state it explicitly; the database
+  // default exists only so fixtures and older rows cannot be null.
+  source      String  @default("sample")
   words       Word[]
   completions LessonCompletion[]
   practiceAttempts PracticeAttempt[]

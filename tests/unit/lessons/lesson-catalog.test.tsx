@@ -13,6 +13,7 @@ function lesson(slug: string, title: string, level: string): LessonSummary {
     description: `${title} — sample description`,
     level,
     wordCount: 8,
+    source: "sample",
   };
 }
 
@@ -148,6 +149,30 @@ describe("LessonCatalog", () => {
     expect(screen.getByText("The catalog is empty.")).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { level: 2, name: "A1 — Beginner" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("labels every lesson's provenance and marks an all-sample level", () => {
+    render(<LessonCatalog lessons={lessons} selectedLevel={null} />);
+
+    expect(screen.getAllByText("Sample content")).toHaveLength(3);
+    const b1 = screen.getByRole("region", { name: "B1 — Intermediate" });
+    expect(
+      within(b1).getByText(/Sample lessons only/),
+    ).toBeInTheDocument();
+  });
+
+  it("does not call a mixed level sample-only and names reviewed content", () => {
+    const mixed = [
+      { ...lesson("a1-greetings", "Greetings", "A1"), source: "reviewed" },
+      lesson("a1-numbers", "Numbers and days", "A1"),
+    ];
+    render(<LessonCatalog lessons={mixed} selectedLevel={null} />);
+
+    expect(screen.getByText("Reviewed content")).toBeInTheDocument();
+    const a1 = screen.getByRole("region", { name: "A1 — Beginner" });
+    expect(
+      within(a1).queryByText(/Sample lessons only/),
     ).not.toBeInTheDocument();
   });
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { SourceBadge } from "@/components/lessons/source-badge";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import type { LessonSummary } from "@/lib/lessons/catalog";
 
@@ -27,9 +28,12 @@ export function LessonCard({ lesson }: { lesson: LessonSummary }) {
         ) : null}
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">
-          {lesson.wordCount} {lesson.wordCount === 1 ? "word" : "words"}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm text-muted-foreground">
+            {lesson.wordCount} {lesson.wordCount === 1 ? "word" : "words"}
+          </p>
+          <SourceBadge source={lesson.source} />
+        </div>
       </CardContent>
     </Card>
   );

@@ -47,7 +47,7 @@ empty next to a level that has twelve.
 
 1. Draft into `prisma/seed/drafts/`, one file per level.
 2. A reviewer who did not draft it checks every lesson against the checklist below.
-3. Reviewed lessons move into `prisma/seed/lessons.json` with `source: "reviewed"`.
+3. Reviewed lessons move into `prisma/seed/lessons.json` with `source: "reviewed"`. A draft file may say `source: "draft"` while it is being reviewed; promotion rewrites it to `"reviewed"`. The database never stores `"draft"`, and the seed rejects it.
 4. Provenance recorded once in this file: who drafted, who reviewed, which licence.
 5. Unreviewed content never reaches `lessons.json`. The `source` field makes an
    unreviewed lesson impossible to mistake for real content at runtime.
