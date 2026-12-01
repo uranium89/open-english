@@ -44,15 +44,18 @@ nothing here precludes it: both can key off `Lesson.id` / `Word.id`, and the
 
 ## Risks / things to watch
 
-- **`ui-spec.md` was not in the repo when the page was built.** The page follows
-  DESIGN.md tokens, the existing `Card`/`Button` primitives and the ACs. If the
-  Designer Lead's spec lands with different copy (empty state, intro line) or
-  card anatomy, align it in a follow-up — the layout is not expected to change.
+- **The UI spec landed after the first review pass.** All five deltas in
+  `ui-spec.md` §9 are applied in this PR (see `test-result.md`). One of them —
+  `aria-label` on the chips — was implemented differently on purpose: the
+  literal instruction failed WCAG 2.5.3 on the live page, so the separator is
+  real (screen-reader-only) text instead. Same spoken name, no violation.
 - The catalog is `force-dynamic`: content is seeded data, and a stale prerender
   during `next build` (which runs without a DB) would fail CI. When real content
   is sourced, revisit caching.
 - Placeholder lesson page is deliberately thin; S-004 replaces the body and adds
   the sign-in gate. It is not a design of the lesson page.
+- `error.tsx` is a client boundary and logs with `console.error`, which the user
+  never sees. If error reporting is added later, this is where it hooks in.
 
 ## What is not proven
 

@@ -6,9 +6,16 @@ import { cn } from "@/lib/utils";
 const baseClass =
   "flex min-h-11 flex-col items-center justify-center rounded-md border px-3 py-1.5 text-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
+const activeClass = "border-primary bg-primary text-primary-foreground";
+const idleClass =
+  "border-input bg-background text-foreground hover:bg-muted";
+
 /**
  * Level filter rendered as plain links, so filtering works without client
  * state, is shareable (`?level=A1`) and is keyboard-operable by default.
+ *
+ * Chips are stacked code + label for width, but the accessible name is the
+ * full `A1 — Beginner` form so it matches the section headings.
  */
 export function LevelFilter({ selected }: { selected: LevelCode | null }) {
   return (
@@ -20,9 +27,7 @@ export function LevelFilter({ selected }: { selected: LevelCode | null }) {
             aria-current={selected === null ? "page" : undefined}
             className={cn(
               baseClass,
-              selected === null
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-input bg-background text-foreground hover:bg-muted",
+              selected === null ? activeClass : idleClass,
             )}
           >
             All levels
@@ -35,14 +40,15 @@ export function LevelFilter({ selected }: { selected: LevelCode | null }) {
               <Link
                 href={`/lessons?level=${code}`}
                 aria-current={isCurrent ? "page" : undefined}
-                className={cn(
-                  baseClass,
-                  isCurrent
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-input bg-background text-foreground hover:bg-muted",
-                )}
+                className={cn(baseClass, isCurrent ? activeClass : idleClass)}
               >
-                <span>{code}</span>
+                <span>
+                  {code}
+                  {/* Gives the link the spoken name "A1 — Beginner" without an
+                      `aria-label`, which would mismatch the visible text and
+                      break WCAG 2.5.3 (label in name). */}
+                  <span className="sr-only"> — </span>
+                </span>
                 <span
                   className={cn(
                     "text-xs font-normal",

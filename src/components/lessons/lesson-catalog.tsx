@@ -8,7 +8,7 @@ import {
   type LessonSummary,
   type LevelGroup,
 } from "@/lib/lessons/catalog";
-import type { LevelCode } from "@/lib/lessons/levels";
+import { levelName, type LevelCode } from "@/lib/lessons/levels";
 
 type LessonCatalogProps = {
   /** Every lesson in the catalog, already ordered by level then lesson order. */
@@ -25,22 +25,33 @@ function EmptyLevel({
   showBackLink: boolean;
 }) {
   return (
-    <div className="mt-3 rounded-xl border border-dashed bg-muted/40 p-6">
-      <p className="font-medium">No lessons at {group.label} yet.</p>
+    <div className="mt-4 max-w-2xl rounded-xl border border-dashed bg-muted/40 p-6">
+      <p className="font-medium">{group.label} has no lessons yet.</p>
       <p className="mt-1 text-sm text-muted-foreground">
-        We are still writing content for this level. Everything else is
-        available now.
+        We are still writing this level. Every other level is available now.
       </p>
       {showBackLink ? (
-        <p className="mt-4">
+        <p className="mt-2">
           <Link
             href="/lessons"
-            className="rounded-sm text-sm font-medium text-primary underline underline-offset-4"
+            className="inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-primary underline underline-offset-4"
           >
             Back to all levels
           </Link>
         </p>
       ) : null}
+    </div>
+  );
+}
+
+function EmptyCatalog() {
+  return (
+    <div className="mt-6 max-w-2xl rounded-xl border border-dashed bg-muted/40 p-6">
+      <p className="font-medium">The catalog is empty.</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        No lessons have been published yet. If you are running this locally,
+        seed the database with <code>npm run db:seed</code>.
+      </p>
     </div>
   );
 }
@@ -90,6 +101,19 @@ export function LessonCatalog({ lessons, selectedLevel }: LessonCatalogProps) {
   const isFiltered = selectedLevel !== null;
   const visibleLessons = visibleGroups.flatMap((group) => group.lessons);
   const totalWords = countWords(visibleLessons);
+  const catalogIsEmpty = lessons.length === 0;
+
+  // The summary names the level when a filtered level has nothing, so the
+  // learner is never told a vague "nothing to show" on a shared link.
+  const summary = catalogIsEmpty
+    ? null
+    : visibleLessons.length === 0 && selectedLevel !== null
+      ? `No lessons at ${levelName(selectedLevel)}.`
+      : `${visibleLessons.length} ${
+          visibleLessons.length === 1 ? "lesson" : "lessons"
+        }, ${totalWords} ${totalWords === 1 ? "word" : "words"}${
+          isFiltered ? " at this level" : " across all levels"
+        }.`;
 
   return (
     <div className="container py-10 md:py-14">
@@ -105,23 +129,23 @@ export function LessonCatalog({ lessons, selectedLevel }: LessonCatalogProps) {
 
       <LevelFilter selected={selectedLevel} />
 
-      <p aria-live="polite" className="mt-6 text-sm text-muted-foreground">
-        {visibleLessons.length === 0
-          ? "No lessons to show."
-          : `${visibleLessons.length} ${
-              visibleLessons.length === 1 ? "lesson" : "lessons"
-            }, ${totalWords} ${totalWords === 1 ? "word" : "words"}${
-              isFiltered ? " at this level" : " across all levels"
-            }.`}
-      </p>
+      {catalogIsEmpty ? (
+        <EmptyCatalog />
+      ) : (
+        <>
+          <p aria-live="polite" className="mt-6 text-sm text-muted-foreground">
+            {summary}
+          </p>
 
-      {visibleGroups.map((group) => (
-        <LevelSection
-          key={group.code}
-          group={group}
-          showBackLink={isFiltered && group.lessons.length === 0}
-        />
-      ))}
+          {visibleGroups.map((group) => (
+            <LevelSection
+              key={group.code}
+              group={group}
+              showBackLink={isFiltered && group.lessons.length === 0}
+            />
+          ))}
+        </>
+      )}
     </div>
   );
 }

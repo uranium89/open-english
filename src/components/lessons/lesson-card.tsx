@@ -21,7 +21,9 @@ export function LessonCard({ lesson }: { lesson: LessonSummary }) {
           </Link>
         </h3>
         {lesson.description ? (
-          <CardDescription>{lesson.description}</CardDescription>
+          <CardDescription className="line-clamp-2">
+            {lesson.description}
+          </CardDescription>
         ) : null}
       </CardHeader>
       <CardContent>
