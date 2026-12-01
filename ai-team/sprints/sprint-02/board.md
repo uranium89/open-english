@@ -55,4 +55,10 @@ not. Rule going forward: accessibility evidence must name which rules ran, and
 "green" with a rule disabled is not a pass.
 - 2026-12-01 — Scrum loop documented in `ai-team/SCRUM.md` (each stage, owner,
   evidence, cadence). No daily scrum is scheduled — the team reports on demand.
-  Sprint 2 Review + Retro is scheduled for 2026-12-07 16:00.
+  Sprint 2 Review + Retro has **no scheduled job** either (removed on request);
+  it is run on request before Sprint 3 planning. Sprint 2 still ends 2026-12-07.
+- 2026-12-01 — Loop model revised to the signal-driven 8-stage version in
+  `SCRUM.md` (Signals → Discovery → Backlog → Refinement → Planning → Sprint →
+  Increment → Review → Retro). Added the Execute→Verify→Checkpoint inner loop and
+  four checkpoint gates; Increment now counts only through the DoD. Stage 8 output
+  must land as a rule, a memory, or an issue — three channel memories saved so far.

@@ -1,37 +1,120 @@
 # Scrum Operating Guide
 
-How the Scrum loop actually runs in **this** repository. The loop is the team's
-working agreement; this file says where each step lives, who triggers it, and what
-counts as evidence. If a step has no artifact in the repo or in GitHub, it did not
-happen.
+How work actually flows in this repository. The loop is the team's working
+agreement; this file says where each stage lives, what gate it must pass, and what
+counts as evidence. **If a stage has no artifact in the repo or in GitHub, it did
+not happen.**
 
 ```mermaid
 flowchart TD
-  A[Product Discovery] --> B[Product Backlog]
-  B --> C[Backlog Refinement]
-  C --> D[Sprint Planning]
-  D --> E[Sprint + Daily Scrum]
-  E --> F[Increment]
-  F --> G[Sprint Review]
-  G --> H[Sprint Retrospective]
-  H --> B
+  S[Signals: logs, metrics, feedback, CI failures] --> A1
+  A1[1 Discovery: raw idea + evidence] --> A2
+  A2[2 Backlog: structured item, spec + acceptance test] --> A3
+  A3[3 Refinement: split, estimate, Ready check] --> A4
+  A4[4 Planning: Sprint Goal + budget + item list] --> A5
+  A5[5 Sprint: Execute to Verify to Checkpoint] --> A6
+  A6[6 Increment: counts only if DoD passed] --> A7
+  A7[7 Review: auto-eval + human gate] --> A8
+  A8[8 Retro: update rules, prompt, memory] --> A1
+  A8 --> A3
 ```
 
-## The loop, mapped to real artifacts
+## Stages, inputs, outputs, gates
 
-| # | Step | Artifact / place | Cadence | Owner | Evidence it happened |
+| # | Stage | Input → output | Artifact | Gate to leave the stage | Owner |
 |---|---|---|---|---|---|
-| 1 | Product Discovery | `ai-team/decisions/` briefs + stakeholder answers | when a new idea or constraint appears | Product Owner | a written decision or an explicit UNKNOWN |
-| 2 | Product Backlog | GitHub Issues + `ai-team/backlog/BACKLOG.md` | continuous | Product Owner | an issue with persona, benefit, testable AC |
-| 3 | Backlog Refinement | issue body + `ai-team/stories/<ID>/story.md` | before each planning | Scrum Master + team | DoR met, story ≤ 8 points, split if larger |
-| 4 | Sprint Planning | `ai-team/sprints/sprint-NN/plan.md` | start of sprint | team | Sprint Goal, committed stories, capacity, risks |
-| 5 | Sprint | milestone "Sprint N" + `board.md` | 1–4 weeks | team | board state moved only with evidence |
-| 6 | Daily Scrum | on demand in the channel | when asked, not scheduled | whoever is working | done / next / blockers read from real GitHub state |
-| 7 | Increment | merged `main` + green CI | at every merge | Tech Lead | PR merged, `main` re-checked green |
-| 8 | Sprint Review | `ai-team/sprints/sprint-NN/review.md` | end of sprint | Product Owner + team | what the stakeholder can try, what was not finished |
-| 9 | Sprint Retrospective | `ai-team/sprints/sprint-NN/retro.md` | end of sprint, before next planning | Scrum Master | keep/stop/start + actions with owners |
+| — | Signals | noise → a named signal with a source | GitHub run, issue, defect, feedback note | it can be pointed at | anyone |
+| 1 | Discovery | signal → raw idea + evidence | `ai-team/decisions/` brief | the evidence exists, or the idea is labelled a guess | Product Owner |
+| 2 | Backlog | idea → structured item | GitHub Issue (persona, benefit, Given/When/Then) | AC are testable and observable | Product Owner |
+| 3 | Refinement | item → sized, unambiguous item | `stories/<ID>/story.md` | DoR met, estimate 1–8, no blocking question | Scrum Master |
+| 4 | Planning | items → Sprint Goal + budget | `sprints/sprint-NN/plan.md` | goal is one sentence, budget is stated, scope confirmed | team |
+| 5 | Sprint | plan → working software | milestone + `board.md` | each cycle passes Verify and Checkpoint | team |
+| 6 | Increment | merge → releasable product | `main` + green CI | **DoD passed — nothing counts before this** | Tech Lead |
+| 7 | Review | increment → feedback | `sprints/sprint-NN/review.md` | auto-eval recorded, human gate answered | Product Owner |
+| 8 | Retro | sprint → changed rules | `sprints/sprint-NN/retro.md` + memory | every action has a destination and an owner | Scrum Master |
 
-Step 9 returns to step 2: retro actions become issues, not prose.
+## Signals: what enters the loop
+
+A signal is only a signal if it names its source. Today the project has exactly
+these, and it is a short list on purpose:
+
+| Signal | Source | Currently available? |
+|---|---|---|
+| CI failure | GitHub Actions | Yes — the richest signal we have |
+| Defect found after Done | issue + story folder | Yes — one so far (S-003 contrast) |
+| Open PR waiting on review | GitHub | Yes |
+| Story that stopped moving | `board.md` | Yes, by inspection |
+| Retro action not done | retro file | Yes, when someone checks |
+| Stakeholder feedback | this channel | Partial — three questions outstanding |
+| Production logs / metrics | — | **No.** Nothing is deployed, so there is no telemetry |
+| User behaviour | — | **No.** No analytics, no real users |
+
+The honest reading: **our loop is fed by build signals, not by product signals.**
+That is normal before launch and it is also why Discovery is the weakest stage — it
+has no evidence to work from, so its "ideas" are assumptions wearing a brief.
+
+## Stage 5 inside the loop
+
+The Sprint is not one pass. Each unit repeats:
+
+1. **Execute** — build the smallest thing that satisfies an AC.
+2. **Verify** — run it: tests, build, the actual route, the actual command.
+3. **Checkpoint** — decide with evidence: continue, split, or stop.
+
+Checkpoint gates, all required before a story leaves the Sprint:
+
+| Checkpoint | Question | Fails when |
+|---|---|---|
+| AC | Every AC demonstrably true? | a checkbox is ticked without a command or screenshot behind it |
+| CI | Green **on the PR**, named jobs? | a job is skipped, disabled, or its rule switched off |
+| DoD | Every DoD line true? | "main green after merge" ticked before the merge exists |
+| Evidence | Can someone else reproduce it? | the only proof is a sentence |
+
+## Stage 6: Increment counts only through the DoD
+
+A merge is not an increment. A story is an increment when its DoD is fully true —
+AC met, tests pass, CI green on PR, `main` re-checked green, docs updated, issue
+closed. Anything else is work in progress, and WIP does not count toward the sprint
+number, the release, or velocity.
+
+This rule exists because of a concrete failure: Sprint 1's review was written while
+`main` was red, and S-003's green PR shipped a contrast bug. Both passed review
+because "green" was accepted without asking what had been checked.
+
+## Stage 7: Review with an auto-eval and a human gate
+
+**Auto-eval** (mechanical, no opinion): committed vs completed stories, PRs merged,
+CI state on `main`, defects found after Done, blockers hit, uncounted infra work,
+velocity if estimates exist.
+
+**Human gate** (only a person can answer): is this the product the stakeholder
+wanted, and what changes next? The gate is not "approve the demo" — it is a decision
+recorded in the review file.
+
+If the auto-eval and the story files disagree, the auto-eval wins: it comes from
+GitHub, the files come from memory.
+
+## Stage 8: where a retro action must land
+
+A retrospective that ends with prose has not changed anything. Every action leaves
+the retro as exactly one of:
+
+| Destination | Use for | Lives in |
+|---|---|---|
+| **Rule** | a lasting "always / never" | `PROCESS.md`, `SCRUM.md` |
+| **Memory** | a fact the next session must know | channel memory |
+| **Issue** | work to be done | GitHub, with a label |
+| **Nothing** | dropped on purpose | stated in the retro as dropped, with the reason |
+
+The loop closes at [1] when the signal changes what we build, and at [3] when it
+only changes how well we have described it. Most retros should return to [3] —
+claiming every insight is a new product direction is how backlogs rot.
+
+**Applied from Sprint 1:** the action "DoD must include `main` green" landed as a
+rule in `PROCESS.md` and the sprint DoD, not as a note. The action "risk acceptances
+must be provable" landed as a rule. The Sprint 1 actions still not done — no
+estimates on any story — remain issues, and are named as such rather than quietly
+considered closed.
 
 ## Rhythm in force
 
@@ -42,71 +125,46 @@ Step 9 returns to step 2: retro actions become issues, not prose.
 | Sprint Review | last day of sprint | 30 min, demo from real state |
 | Retrospective | after the Review | 30 min |
 
-**No scheduled Daily Scrum.** The team reports on demand instead, reading real
-GitHub state at the moment of asking. The daily is not a rule here: a standing
-09:00 post was set up and then dropped on 2026-12-01 as unnecessary overhead for a
-team this size, so the Sprint/board stay the source of truth and nothing is lost
-when no one posts. The step still exists in the loop — it is simply pull, not push.
-Honest cost: a story can sit still for a day without anyone noticing, which is why
-the board rule below matters.
+**No scheduled ceremonies.** Nothing posts on a timer; each event runs when someone
+asks for it. Cost: a story can sit still for a day without anyone noticing, and a
+sprint can end with no review written. Replacement rule: **a committed story that has
+not moved in two working days is an impediment and is named in the channel.**
 
-Board rule that replaces the daily: **a committed story that has not moved in two
-working days is an impediment and gets named in the channel**, not left to be
-discovered at review.
-
-Sprint 2 runs 2026-12-01 → 2026-12-07 as a **one-week** sprint. That is inside the
-1–4 week rule and becomes the baseline to adjust against, not a permanent choice.
+Sprint 2 runs 2026-12-01 → 2026-12-07 as a one-week sprint — inside the 1–4 week
+rule, and a baseline to adjust against rather than a permanent choice.
 
 ## Definition of Ready
 
-A story may enter a sprint only with:
 - persona and benefit ("as a … I want … so that …")
 - testable Given/When/Then acceptance criteria
 - explicit non-goals
-- an estimate of 1–8 (split anything larger)
-- technical notes naming its data model
-- no open question that would cause rework mid-sprint
+- estimate 1–8 (split anything larger)
+- technical notes naming the data model
+- no open question that would cause mid-sprint rework
 
 Full DoD: `PROCESS.md` and each sprint's `plan.md`.
 
-## The gate that keeps being the lesson
-
-Three times now a gate was green while the thing was not:
-
-| Time | Green said | Reality |
-|---|---|---|
-| Sprint 1 review | gates pass | `main` was red on audit, semgrep, deploy |
-| Sprint 1 risk acceptance | "advisories are dev-only" | `prisma` is `devOptional`, so it was audited |
-| S-003 PR #9 | accessibility pass | axe had `color-contrast` disabled; the chip failed 4.5:1 |
-
-Rule: **evidence must name what ran.** "Tests pass" without the count, "a11y clean"
-without the rule set, or "CI green" on a branch whose merge you have not re-checked
-is not evidence. Every sprint DoD line should be checkable by a command someone else
-can run.
-
 ## Where the project is now (2026-12-01)
 
-| Step | State |
+| Stage | State |
 |---|---|
-| Discovery | **Thin** — business guardrails still UNKNOWN, no stakeholder interview |
-| Product Backlog | Working — 4 open issues, 2 done |
-| Refinement | Done for S-004…S-006; **estimates missing** |
-| Sprint Planning | Done for Sprint 2 (`8e383f2`), goal set, 2 stories committed |
-| Sprint | **Active** — S-003 done, S-004 next |
-| Daily Scrum | **Not scheduled** — pull on demand; no standing post |
-| Increment | S-003 merged, `main` green |
-| Sprint Review | Not yet — 2026-12-07 |
-| Retrospective | Sprint 1 retro published late; Sprint 2 due 2026-12-07 |
+| Signals | CI, defects, PR queue — no product telemetry |
+| 1 Discovery | **Weakest** — guardrails UNKNOWN, no stakeholder interview |
+| 2 Backlog | Working — 4 open issues, 2 done |
+| 3 Refinement | Done for S-004…S-006; **estimates missing** |
+| 4 Planning | Done (`8e383f2`), goal set, 2 stories committed |
+| 5 Sprint | **Active** — S-003 done, S-004 next |
+| 6 Increment | S-003 merged, `main` green |
+| 7 Review | Not run — due 2026-12-07, on request |
+| 8 Retro | Sprint 1 done late; Sprint 2 due 2026-12-07 |
 
-## Open gaps, in the order they will bite
+## Gaps, in the order they will bite
 
 1. **No release mechanism.** Channel rules say semantic-release only; there is no
-   `.releaserc` and no release workflow, and `PROCESS.md` still says manual tags.
-   Nothing can be released until the stakeholder picks one.
-2. **No estimates, therefore no velocity.** The capacity rule cannot work without
-   `sp:1–8` on the issues.
-3. **Discovery is the weakest link.** Everything downstream is now well-formed, but
-   it is well-formed against UNKNOWN guardrails — audience, scale, budget, regions.
-   Refining a backlog faster does not fix a backlog aimed at the wrong user.
-4. **Review has nothing public to demo.** No deploy secrets, so the sprint review is
-   local plus screenshots.
+   `.releaserc` and no release workflow, while `PROCESS.md` still says manual tags.
+   Stage 6 can produce an increment that cannot be released.
+2. **No estimates, therefore no velocity.** Stage 4's budget rule cannot work, and
+   stage 7's auto-eval has one number fewer.
+3. **No product signals.** Stages 1–2 are well-formed against unknown users.
+4. **Review has nothing public to demo.** No deploy secrets, so the demo is local
+   plus screenshots.
