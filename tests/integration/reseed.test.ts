@@ -92,6 +92,7 @@ describe("reseed preserves progress (AC 8)", () => {
     const stale = await prisma.word.create({
       data: {
         lessonId,
+        key: "stale-only-in-database",
         term: "stale-only-in-database",
         meaning: "not in the seed file",
         order: 99,

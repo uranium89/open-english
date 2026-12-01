@@ -24,9 +24,9 @@ async function seedFixture(): Promise<Fixture> {
       order: 1,
       words: {
         create: [
-          { term: "alpha", meaning: "first", example: "Alpha is first.", order: 1 },
-          { term: "beta", meaning: "second", example: null, order: 2 },
-          { term: "gamma", meaning: "third", example: "Gamma is third.", order: 3 },
+          { key: "alpha", term: "alpha", meaning: "first", example: "Alpha is first.", order: 1 },
+          { key: "beta", term: "beta", meaning: "second", example: null, order: 2 },
+          { key: "gamma", term: "gamma", meaning: "third", example: "Gamma is third.", order: 3 },
         ],
       },
     },
