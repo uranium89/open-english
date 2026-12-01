@@ -1,21 +1,103 @@
 # Runbook: Vercel deployment
 
-Status as of 2026-12-01: **set up and deploying through Git integration.** No GitHub
-secrets, no `vercel deploy` step in Actions. Push to `main` builds production; every PR
-gets a preview URL.
+Status as of 2026-12-01: **two environments, both deploying through Git integration.**
+No GitHub secrets, no `vercel deploy` step in Actions.
 
-## What exists
+| Environment | URL | Project | Database | Who can open it |
+|---|---|---|---|---|
+| Production | https://open-english-nu.vercel.app | `open-english` | Neon `open-english-db` | anyone |
+| Dev / staging | https://open-english-dev.vercel.app | `open-english-dev` | Neon `open-english-dev-db` | anyone |
+
+Both projects track `main`: a merge builds production in both, each against its own
+database.
+
+## Why the dev environment is a second project
+
+Vercel Authentication (the login wall that blocks preview URLs) is a per-project
+setting, and on the Hobby plan it cannot be relaxed. There is no way to make one
+project's previews public while keeping its production deployment protected. Two
+projects give each side its own setting:
+
+- **`open-english`** — deployment protection stays as it was. Preview URLs still ask for
+  a Vercel login; production is public.
+- **`open-english-dev`** — protection is not enabled. A *production* deployment of a
+  project without protection is public, so the dev URL opens signed out, with no Vercel
+  account, no password and no bypass secret. That is the whole access mechanism: **the
+  URL is public**.
+
+Cost: nothing. Hobby allows unlimited projects; Neon's free plan covers the second
+database (0.5 GB, autosuspend) and we are far below it.
+
+Do not turn on Deployment Protection for `open-english-dev`: that is the one setting
+that would break the team's access.
+
+## Dev environment
+
+### Deploys
+
+Pushes to `main` build the dev project's production deployment automatically, the same
+Git hook as production. Observed timing: ~1 minute cold, ~25 seconds warm. Nothing to
+run by hand.
+
+The dev project also builds every PR as a preview, which is SSO-locked like every other
+preview — ignore those, the stable URL is the one above.
+
+### Database
+
+`open-english-dev-db` is a **separate Neon project**, created through the Marketplace and
+connected only to `open-english-dev`. It is not a schema inside production and not a Neon
+branch of it: a query on each server returns a different Postgres cluster identity.
+
+The build runs the same migrations and seed as production, so the dev app serves the same
+8 sample lessons / 64 words.
+
+Nothing on dev can reach production data, and nothing on production can reach dev data.
+
+### Reset it to a clean state
+
+Anyone may test on dev; to undo a mess (test accounts, marked words, half-finished
+content), wipe and reseed the dev database only:
+
+```bash
+# 1. Pull the dev connection string (the file is gitignored)
+cd <repo>
+vercel link --yes --project open-english-dev
+vercel env pull .env.dev --yes
+
+# 2. Reset — the passphrase is a second step so production is never one typo away
+set -a; . ./.env.dev; set +a
+DATABASE_URL_UNPOOLED="$DATABASE_URL_UNPOOLED" ALLOW_RESET=open-english-dev \
+  node scripts/reset-dev-db.mjs
+```
+
+The script drops every table, re-applies the Postgres migrations, reseeds, and prints the
+row counts. It refuses to run unless `ALLOW_RESET=open-english-dev` is set, and prints the
+host it is about to erase. Afterwards, re-link the repo to `open-english` if you need the
+production project again (`vercel link --yes --project open-english`).
+
+### Adding an environment variable
+
+Variables are per project, so a variable the app needs must be added to **both**:
+
+```bash
+vercel link --yes --project open-english-dev
+vercel env add MY_VAR production          # and preview/development
+```
+
+Then redeploy: the next merge to `main` picks it up, or force one immediately with
+`vercel --prod` from a clean checkout of `main`. Values never go in the repo; `.env*` is
+gitignored and the runbook lists names only.
+
+## Production project
 
 | Thing | Value |
 |---|---|
 | Project | `open-english` — `prj_VHIxQ1w8vNOsP2pT9moJaULiveDr` |
+| Dev project | `open-english-dev` — `prj_7oVqB28Hyzpp4H9njj3EubbYupcF` |
 | Team | `uranium's projects` — `team_voTLOTfSJouYRnNL7KmkUWl9` |
-| Git | `uranium89/open-english` connected; production branch `main` |
-| Database | Neon Postgres, resource `open-english-db`, region `iad1`, free plan |
-| Env vars | `DATABASE_URL` (+ unpooled), `NEXTAUTH_SECRET` — all environments |
-| Build | `node scripts/vercel-build.mjs` (`vercel.json`) |
-
-`vercel git connect` was already satisfied: the project was created from the repo.
+| Git | `uranium89/open-english` connected to both; production branch `main` |
+| Region | `iad1` |
+| Plan | Hobby (free) |
 
 ## Why the build script exists
 
@@ -50,7 +132,7 @@ A model change needs both. Regenerate the Postgres baseline from the single sche
 ```bash
 node scripts/pg-schema.mjs
 npx prisma migrate diff --from-empty --to-schema-datamodel prisma/.pg/schema.prisma --script \
-  > prisma/pg-migrations/20261201150000_init/migration.sql   # or a new dated folder
+  > prisma/pg-migrations/<timestamp>_<name>/migration.sql
 ```
 
 Then prove it, which is what CI does with a real `postgres:16`:
@@ -65,7 +147,7 @@ matching Postgres migration.
 
 ## Environment variables
 
-Set through `vercel env add`, not GitHub secrets — Actions no longer deploys.
+Set through `vercel env add`, not GitHub secrets — Actions does not deploy.
 
 | Name | Environments | Notes |
 |---|---|---|
@@ -74,18 +156,22 @@ Set through `vercel env add`, not GitHub secrets — Actions no longer deploys.
 | `NEXTAUTH_SECRET` | all | generated with `openssl rand -hex 32`; never printed |
 | `NEXTAUTH_URL` | not set | `trustHost: true` in `src/lib/auth.ts` makes Vercel's host work |
 
-If auth redirects later point at the wrong host, add `NEXTAUTH_URL` per environment
-rather than changing code.
+`NEXTAUTH_SECRET` differs between the projects on purpose: a session issued by dev cannot
+be replayed against production.
 
 ## Known limitations
 
-1. **Preview deployments share the production database.** Neon branching per preview is
-   the fix; until then a preview that writes data writes to production data. Reads are
-   safe, and the seed does not run on previews.
-2. **No custom domain.** The `*.vercel.app` URL is what exists.
-3. **Deploy protection.** If a preview URL asks for a Vercel login, that is deployment
-   protection on the team, not a broken build.
-4. **`prisma db push` is never used.** The deployed database is only changed by
+1. **Preview deployments are still SSO-locked in both projects.** They also point at their
+   project's database — production previews at the production database. Use the dev URL
+   for anything that writes.
+2. **Dev mirrors `main` exactly.** A broken `main` breaks dev too; there is no rollback
+   pin, because the point is to see what just merged.
+3. **No custom domain.** `*.vercel.app` is what exists.
+4. **Neon free plan**: 0.5 GB storage and autosuspend. The first request after idle can
+   take about a second while the database wakes.
+5. **Both projects build every PR**, which doubles the build minutes (Hobby includes a
+   monthly allowance). The duplicate preview is SSO-locked and can be ignored.
+6. **`prisma db push` is never used.** The deployed database is only changed by
    committed migrations, so history stays reproducible.
 
 ## Rollback
