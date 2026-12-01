@@ -58,3 +58,30 @@ model VerificationToken {
 
   @@unique([identifier, token])
 }
+
+// Lesson content (S-003). `level` is a plain CEFR code string ("A1"…"C2")
+// instead of an enum so the provider can be swapped to Postgres unchanged.
+// Per-user progress tables (WordProgress, LessonCompletion) belong to S-004.
+model Lesson {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  title       String
+  level       String
+  description String?
+  order       Int     @default(0)
+  words       Word[]
+
+  @@index([level, order])
+}
+
+model Word {
+  id       String  @id @default(cuid())
+  lessonId String
+  term     String
+  meaning  String
+  example  String?
+  order    Int     @default(0)
+  lesson   Lesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, order])
+}

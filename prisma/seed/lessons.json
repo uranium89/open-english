@@ -1,0 +1,142 @@
+{
+  "note": "SAMPLE CONTENT — placeholder lessons so the catalog, the level filter and the empty state can be built and tested. Replace with sourced content before launch. C1 and C2 are intentionally absent so the empty state is exercised against real absence.",
+  "levels": ["A1", "A2", "B1", "B2", "C1", "C2"],
+  "lessons": [
+    {
+      "slug": "a1-greetings-and-introductions",
+      "title": "Greetings and introductions",
+      "level": "A1",
+      "description": "Sample lesson: say hello, give your name and ask simple questions.",
+      "order": 1,
+      "words": [
+        { "term": "hello", "meaning": "a greeting used when you meet someone", "example": "Hello, I am Ana." },
+        { "term": "goodbye", "meaning": "what you say when you leave", "example": "Goodbye, see you tomorrow." },
+        { "term": "name", "meaning": "the word people use for you", "example": "My name is Leo." },
+        { "term": "friend", "meaning": "a person you like and know well", "example": "This is my friend Mia." },
+        { "term": "please", "meaning": "a polite word used when you ask for something", "example": "Please sit down." },
+        { "term": "thank you", "meaning": "what you say when someone helps you", "example": "Thank you for the coffee." },
+        { "term": "sorry", "meaning": "a word used to apologise", "example": "Sorry, I am late." },
+        { "term": "nice to meet you", "meaning": "a greeting when you meet someone for the first time", "example": "Nice to meet you, Sara." }
+      ]
+    },
+    {
+      "slug": "a1-numbers-and-days",
+      "title": "Numbers and days",
+      "level": "A1",
+      "description": "Sample lesson: count to ten and talk about the days of the week.",
+      "order": 2,
+      "words": [
+        { "term": "one", "meaning": "the number 1", "example": "I have one sister." },
+        { "term": "two", "meaning": "the number 2", "example": "There are two cats." },
+        { "term": "three", "meaning": "the number 3", "example": "She has three books." },
+        { "term": "today", "meaning": "the day that is now", "example": "Today is Monday." },
+        { "term": "tomorrow", "meaning": "the day after today", "example": "See you tomorrow." },
+        { "term": "yesterday", "meaning": "the day before today", "example": "Yesterday was Sunday." },
+        { "term": "week", "meaning": "seven days together", "example": "There are seven days in a week." },
+        { "term": "weekend", "meaning": "Saturday and Sunday", "example": "I rest at the weekend." }
+      ]
+    },
+    {
+      "slug": "a2-shopping-and-money",
+      "title": "Shopping and money",
+      "level": "A2",
+      "description": "Sample lesson: buy things, ask about prices and pay.",
+      "order": 1,
+      "words": [
+        { "term": "price", "meaning": "how much something costs", "example": "The price is too high." },
+        { "term": "cheap", "meaning": "not costing much money", "example": "This bag is cheap." },
+        { "term": "expensive", "meaning": "costing a lot of money", "example": "That phone is expensive." },
+        { "term": "receipt", "meaning": "a paper that shows what you paid", "example": "Keep the receipt, please." },
+        { "term": "cash", "meaning": "money in notes and coins", "example": "I will pay in cash." },
+        { "term": "change", "meaning": "the money you get back when you pay too much", "example": "Here is your change." },
+        { "term": "discount", "meaning": "a lower price than usual", "example": "There is a discount today." },
+        { "term": "queue", "meaning": "a line of people waiting", "example": "The queue is very long." }
+      ]
+    },
+    {
+      "slug": "a2-travel-and-directions",
+      "title": "Travel and directions",
+      "level": "A2",
+      "description": "Sample lesson: ask for directions and use transport.",
+      "order": 2,
+      "words": [
+        { "term": "station", "meaning": "a place where trains or buses stop", "example": "The station is near the park." },
+        { "term": "ticket", "meaning": "a paper or card that lets you travel", "example": "I bought two tickets." },
+        { "term": "turn left", "meaning": "go to the left side", "example": "Turn left at the bank." },
+        { "term": "turn right", "meaning": "go to the right side", "example": "Turn right after the bridge." },
+        { "term": "straight ahead", "meaning": "continue in the same direction", "example": "Go straight ahead for 200 metres." },
+        { "term": "nearby", "meaning": "not far away", "example": "Is there a hotel nearby?" },
+        { "term": "platform", "meaning": "the place where you wait for a train", "example": "The train leaves from platform 3." },
+        { "term": "luggage", "meaning": "the bags you take when you travel", "example": "My luggage is very heavy." }
+      ]
+    },
+    {
+      "slug": "b1-work-and-meetings",
+      "title": "Work and meetings",
+      "level": "B1",
+      "description": "Sample lesson: take part in a meeting and talk about work.",
+      "order": 1,
+      "words": [
+        { "term": "agenda", "meaning": "a list of things to discuss in a meeting", "example": "The agenda has four points." },
+        { "term": "deadline", "meaning": "the time by which work must be finished", "example": "The deadline is Friday." },
+        { "term": "colleague", "meaning": "a person you work with", "example": "My colleague is on holiday." },
+        { "term": "to postpone", "meaning": "to move something to a later time", "example": "We postponed the meeting." },
+        { "term": "to follow up", "meaning": "to check something again later", "example": "I will follow up by email." },
+        { "term": "update", "meaning": "new information about a situation", "example": "Can you give me an update?" },
+        { "term": "to agree on", "meaning": "to decide something together", "example": "We agreed on a plan." },
+        { "term": "workload", "meaning": "the amount of work a person has", "example": "Her workload is heavy this week." }
+      ]
+    },
+    {
+      "slug": "b1-health-and-habits",
+      "title": "Health and habits",
+      "level": "B1",
+      "description": "Sample lesson: describe routines, sleep and exercise.",
+      "order": 2,
+      "words": [
+        { "term": "routine", "meaning": "the things you do regularly", "example": "My morning routine is simple." },
+        { "term": "to give up", "meaning": "to stop doing something", "example": "He gave up sugar." },
+        { "term": "balanced diet", "meaning": "food that keeps you healthy", "example": "A balanced diet has fruit and vegetables." },
+        { "term": "to work out", "meaning": "to exercise", "example": "I work out three times a week." },
+        { "term": "stress", "meaning": "worry caused by a difficult situation", "example": "Exercise reduces stress." },
+        { "term": "to catch a cold", "meaning": "to become ill with a cold", "example": "I caught a cold last winter." },
+        { "term": "recovery", "meaning": "the time when you get healthy again", "example": "Recovery takes a few days." },
+        { "term": "to stay up", "meaning": "to go to bed late", "example": "Do not stay up too late." }
+      ]
+    },
+    {
+      "slug": "b2-news-and-opinions",
+      "title": "News and opinions",
+      "level": "B2",
+      "description": "Sample lesson: talk about the news and give an opinion.",
+      "order": 1,
+      "words": [
+        { "term": "headline", "meaning": "the title of a news story", "example": "The headline was misleading." },
+        { "term": "bias", "meaning": "an unfair preference for one side", "example": "The article shows clear bias." },
+        { "term": "to verify", "meaning": "to check that something is true", "example": "We need to verify the source." },
+        { "term": "credible", "meaning": "able to be believed", "example": "That website is not credible." },
+        { "term": "to take sides", "meaning": "to support one group in a disagreement", "example": "The report does not take sides." },
+        { "term": "widespread", "meaning": "found in many places", "example": "The rumour was widespread." },
+        { "term": "to be biased towards", "meaning": "to favour someone unfairly", "example": "The coverage was biased towards one candidate." },
+        { "term": "to weigh up", "meaning": "to compare the good and bad points", "example": "Weigh up the arguments first." }
+      ]
+    },
+    {
+      "slug": "b2-environment-and-society",
+      "title": "Environment and society",
+      "level": "B2",
+      "description": "Sample lesson: discuss sustainability and public policy.",
+      "order": 2,
+      "words": [
+        { "term": "sustainability", "meaning": "using resources without destroying them", "example": "Sustainability is central to the plan." },
+        { "term": "emissions", "meaning": "gas released into the air", "example": "Emissions fell last year." },
+        { "term": "to phase out", "meaning": "to remove something gradually", "example": "They will phase out petrol cars." },
+        { "term": "renewable", "meaning": "able to be replaced naturally", "example": "Wind is a renewable energy source." },
+        { "term": "policy", "meaning": "an official plan of action", "example": "The policy starts in January." },
+        { "term": "to tackle", "meaning": "to deal with a problem", "example": "We must tackle air pollution." },
+        { "term": "trade-off", "meaning": "a balance between two competing things", "example": "There is a trade-off between cost and speed." },
+        { "term": "to raise awareness", "meaning": "to make more people know about something", "example": "The campaign raised awareness of recycling." }
+      ]
+    }
+  ]
+}

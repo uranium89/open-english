@@ -1,4 +1,4 @@
-Status: In Progress
+Status: In Review
 Priority: high
 Risk: low
 Type: feature
@@ -48,12 +48,12 @@ Out of scope (explicit non-goals):
 
 ## Definition of Done
 
-- [ ] Acceptance criteria 1–6 pass, with evidence in `test-result.md`.
-- [ ] Unit tests for the grouping/filter logic; at least one test proving an empty level renders the empty state.
-- [ ] `npm run lint`, `npm run test`, `npm run build` pass locally.
-- [ ] Migration committed and `prisma migrate deploy` works from a clean database.
-- [ ] Screenshots: catalog desktop + mobile, plus one empty state.
-- [ ] Accessibility: keyboard pass on the filter, headings correct — noted in `review.md`.
+- [x] Acceptance criteria 1–6 pass, with evidence in `test-result.md`.
+- [x] Unit tests for the grouping/filter logic; at least one test proving an empty level renders the empty state.
+- [x] `npm run lint`, `npm run test`, `npm run build` pass locally.
+- [x] Migration committed and `prisma migrate deploy` works from a clean database.
+- [x] Screenshots: catalog desktop + mobile, plus one empty state.
+- [x] Accessibility: keyboard pass on the filter, headings correct — noted in `review.md`.
 - [ ] PR from `story/S-003-lesson-catalog`, `Closes #3`, all CI checks green on the PR.
 - [ ] `main` re-checked green after merge.
 - [ ] BACKLOG.md and this story file updated to Done.
