@@ -23,6 +23,8 @@ model User {
   updatedAt     DateTime  @updatedAt
   accounts      Account[]
   sessions      Session[]
+  wordProgress  WordProgress[]
+  completions   LessonCompletion[]
 }
 
 model Account {
@@ -70,6 +72,7 @@ model Lesson {
   description String?
   order       Int     @default(0)
   words       Word[]
+  completions LessonCompletion[]
 
   @@index([level, order])
 }
@@ -82,6 +85,38 @@ model Word {
   example  String?
   order    Int     @default(0)
   lesson   Lesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  progress WordProgress[]
 
-  @@unique([lessonId, order])
+  // Words are identified by their term within a lesson, so re-seeding updates
+  // rows in place instead of deleting and re-creating them (S-004 AC 8).
+  // The previous @@unique([lessonId, order]) was dropped because it made
+  // reordering a two-pass operation for no benefit.
+  @@unique([lessonId, term])
+}
+
+// Per-user state (S-004). updatedAt is read by the Sprint 3 streak: a day
+// counts when a word was marked learned, even if the lesson is not finished.
+model WordProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  wordId    String
+  learnedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word      Word     @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, wordId])
+  @@index([userId])
+}
+
+model LessonCompletion {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  completedAt DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId])
 }

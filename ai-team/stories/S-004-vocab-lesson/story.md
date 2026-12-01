@@ -1,4 +1,4 @@
-Status: Ready
+Status: In Review
 Priority: high
 Risk: low
 Type: feature
@@ -39,10 +39,15 @@ Out of scope (explicit non-goals):
 5. Given a completed lesson, When I return later, Then it still shows complete with all words marked.
 6. Given I am signed out, When I try to mark a word, Then I am sent to sign in and returned to that lesson afterwards.
 7. Given the page is used keyboard-only, When I toggle a word, Then the control is reachable, labelled, and its state is announced.
+8. Given I have marked words learned, When the sample content is re-seeded (`npm run db:seed`), Then my progress still points at the same words and no lesson shows a lost or doubled count.
+
+AC 8 is not decoration. `prisma/seed.ts` currently does `deleteMany` + `createMany` for every lesson's words, so **every reseed mints new `word.id` values**. Today that is invisible because nothing references a word. The moment `WordProgress` exists, a reseed silently deletes every learner's progress — and it would happen on the first content update, in production, with no error.
 
 ## Technical notes
 
-- **Schema (this story owns it):** `WordProgress { id, userId, wordId, learnedAt, @@unique([userId, wordId]) }` and `LessonCompletion { id, userId, lessonId, completedAt, @@unique([userId, lessonId]) }`. Use upserts so repeated clicks are idempotent.
+- **Schema (this story owns it):** `WordProgress { id, userId, wordId, learnedAt, updatedAt, @@unique([userId, wordId]) }` and `LessonCompletion { id, userId, lessonId, completedAt, @@unique([userId, lessonId]) }`. Use upserts so repeated clicks are idempotent.
+- **Seed stability (AC 8) — required, not optional:** add `@@unique([lessonId, term])` to `Word` and rewrite the word part of `prisma/seed.ts` to upsert by `(lessonId, term)` instead of `deleteMany` + `createMany`. Delete only words that disappeared from the seed file. Keep `order` updated in place. The existing `@@unique([lessonId, order])` blocks reordering, so either drop it or write the rewrite in two passes — the migration must say which.
+- **`WordProgress.updatedAt` is required by S-006** (the Sprint 3 streak counts a day with any word marked learned, not only a completed lesson). A bare `learnedAt` is not enough: unmark and re-mark must move the day.
 - Derive lesson completion from `LessonCompletion`, not from counting rows at render time — S-006 will read this table.
 - Server actions or route handlers, matching the auth story's existing pattern; re-validate session server-side, never trust a client-side user id.
 - Rate/abuse: marking is cheap and idempotent; no extra control needed yet.
@@ -50,12 +55,12 @@ Out of scope (explicit non-goals):
 
 ## Definition of Done
 
-- [ ] Acceptance criteria 1–7 pass, evidence in `test-result.md`.
-- [ ] Unit tests for: mark, unmark, idempotent repeat, completion created exactly once, signed-out redirect.
-- [ ] `npm run lint`, `npm run test`, `npm run build` pass locally.
-- [ ] Migration committed; `prisma migrate deploy` from clean DB works.
-- [ ] Screenshots: lesson mid-progress, lesson complete, mobile view.
-- [ ] Security note: authorisation check that user A cannot read or write user B's progress.
+- [x] Acceptance criteria 1–8 pass, evidence in `test-result.md`.
+- [x] Unit tests for: mark, unmark, idempotent repeat, completion created exactly once, signed-out redirect, **and reseed-preserves-progress (AC 8)** — seed, mark words, reseed, assert the same rows are still marked.
+- [x] `npm run lint`, `npm run test`, `npm run build` pass locally.
+- [x] Migration committed; `prisma migrate deploy` from clean DB works (`20261201134214_add_progress_and_stable_words`, exercised by every integration-suite run).
+- [x] Screenshots: lesson mid-progress, lesson complete, mobile view.
+- [x] Security note: authorisation check that user A cannot read or write user B's progress — `security.md` plus four integration tests.
 - [ ] PR from `story/S-004-vocab-lesson`, `Closes #4`, CI green on PR, `main` green after merge.
 - [ ] BACKLOG.md and story file updated to Done.
 
