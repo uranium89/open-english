@@ -73,6 +73,18 @@ someone who was not there:
 A merge without this list is work in progress, not an increment, and does not count
 toward the sprint's points.
 
+## Sprint Done includes the release (rule from "why no v0.2.0")
+Added 2026-12-01. Sprint 2 met its goal, merged both stories, went green on `main`
+— and shipped nothing releasable, because no checklist item ever asked for a release.
+
+A sprint is Done only when **both** are true:
+- every committed story meets the story DoD above, and
+- **the sprint's release exists**, or the review records in one line why it does not
+  and who unblocks it.
+
+"Merge is done" is not Done. An increment that cannot be released is work in
+progress at sprint scale, and it must not be reported as a completed sprint.
+
 ## Review checklist
 Added 2026-12-01 — closes Sprint 1 action R3.
 
