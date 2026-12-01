@@ -79,3 +79,33 @@ jobs:
       - run: >
           semgrep scan --error --metrics=off
           --config p/typescript --config p/nextjs --config p/secrets .
+
+  postgres:
+    name: Postgres migrations
+    runs-on: ubuntu-latest
+    # The deployed app runs on Postgres; the SQLite migrations in prisma/ prove
+    # nothing about it. This job applies the Postgres baseline to a real server
+    # and fails if the schema has moved on without a matching migration.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: open_english
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/open_english
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/check-pg-migrations.mjs
