@@ -13,6 +13,23 @@ Sprint DoD: `plan.md` § Sprint Definition of Done.
 | S-005 practice | Not committed | — | — | — | Pull only if both merge green by 2026-12-03 |
 | S-006 progress | Out | — | — | — | Sprint 3 |
 
+## Velocity (closed 2026-12-01)
+
+| Measure | Value |
+|---|---|
+| Stories | 2 of 2 (S-003, S-004) |
+| Points | **6 of 6** committed |
+| Elapsed working days | **1** of 5 |
+| Throughput | **6 points / day** — N=1 |
+| Predictive points | 3 (S-004 only); S-003 was sized after it finished |
+| Defects after Done | 1 (chip contrast 3.8:1, fixed in #11) |
+| Non-story slot | unused (0 of 1) |
+| Released | **No** — only `v0.1.0` exists; v0.2.0 blocked on issue #15 |
+
+The sprint finished on day 1 and nothing noticed until review. The capacity rule
+now comes from throughput, not from a story count — see `SCRUM.md` § Capacity and
+sprint length.
+
 ## Non-story slot (max 1)
 
 Empty. To use it, add the item here with a reason. Candidates: Node 20 action
@@ -62,3 +79,9 @@ not. Rule going forward: accessibility evidence must name which rules ran, and
   Increment → Review → Retro). Added the Execute→Verify→Checkpoint inner loop and
   four checkpoint gates; Increment now counts only through the DoD. Stage 8 output
   must land as a rule, a memory, or an issue — three channel memories saved so far.
+- 2026-12-01 — Sprint 2 closed. Both stories merged (PR #9, #12), 6 of 6 points, one
+  defect found after Done and fixed. **No release**: v0.2.0 is blocked on issue #15
+  (release workflow), not on a decision. Milestone closed at 2/2 issues.
+- 2026-12-01 — Retro written (`retro.md`). Sprint 1 actions checked against artifacts:
+  R2 and R3 failed, R1 was late, R7 was never checkable. Actions A1–A7 each routed to
+  a rule, a memory, or an issue.

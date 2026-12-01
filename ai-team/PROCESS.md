@@ -53,3 +53,37 @@ commit subject, and that subject is what produces the version.
 
 ## Release history
 - Sprint 1 → **v0.1.0** (manually tagged under the previous policy; predates this section).
+
+## Definition of Done (story)
+Added 2026-12-01 — closes Sprint 1 action R2, which was assigned and never landed.
+
+A story is Done only when all of these are true, and each one is checkable by
+someone who was not there:
+
+- [ ] Every acceptance criterion is demonstrably true, with the command, test name or screenshot behind it.
+- [ ] Tests pass, and the evidence names how many ran.
+- [ ] CI is green **on the PR**, with the passing jobs named — not "CI green" alone.
+- [ ] `main` is re-checked green **after** the merge.
+- [ ] Any accessibility claim names the rules that ran. A run with a rule disabled is not a pass.
+- [ ] Migration (if any) is proven with `prisma migrate deploy` against a clean database.
+- [ ] Docs updated: story file, `BACKLOG.md`, board.
+- [ ] Issue closed by the merge (`Closes #n`).
+- [ ] Anything not verified is listed as unverified in the story's `review.md`.
+
+A merge without this list is work in progress, not an increment, and does not count
+toward the sprint's points.
+
+## Review checklist
+Added 2026-12-01 — closes Sprint 1 action R3.
+
+- [ ] Numbers come from GitHub (issues, PRs, runs, tags), not from story files. When they disagree, GitHub wins.
+- [ ] Every risk in the review table names the command or artifact that proves it, or is marked **unverified**.
+- [ ] Section "what could not be verified" is present, even when short.
+- [ ] Committed points vs delivered points, both stated.
+- [ ] Defects found after Done are counted, including ones fixed inside the sprint.
+- [ ] Release state stated plainly: released, or not released and why.
+
+## Conditional actions
+A retro action written as "if X ever happens" needs a trigger and a watcher, or it
+is decoration. Sprint 1's R7 was conditional and unowned; it was never checkable.
+Write conditional actions as: condition → action → who watches for the condition.

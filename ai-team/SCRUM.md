@@ -133,6 +133,21 @@ not moved in two working days is an impediment and is named in the channel.**
 Sprint 2 runs 2026-12-01 → 2026-12-07 as a one-week sprint — inside the 1–4 week
 rule, and a baseline to adjust against rather than a permanent choice.
 
+## Capacity and sprint length (rule from the Sprint 2 retro, A1/A6)
+
+Capacity comes from **measured throughput**, never from a story count.
+
+- Commit only what one measured day actually produced — currently **6 points**.
+- When work in progress reaches zero mid-sprint, **pull** the next item up to the
+  ceiling (12 points for Sprint 3). Pulling is allowed; pre-committing five days of a
+  guess is not.
+- Do not "recalibrate" by relabelling the scale (for example 3 points = half a day).
+  That is the same guess with a different name and produces the same empty sprint.
+- **Sprint length trigger:** if a sprint's committed work is finished in under two
+  working days, choose at review between a shorter sprint (2 days) and a larger pull
+  ceiling. Never fill the gap with unplanned stories.
+- Throughput needs two sprints before it is a trend. N=1 is a data point, not a rate.
+
 ## Definition of Ready
 
 - persona and benefit ("as a … I want … so that …")
