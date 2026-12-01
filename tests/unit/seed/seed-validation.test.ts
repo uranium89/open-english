@@ -27,6 +27,7 @@ function makeSeed(wordCount: number): SeedFile {
         level: "A1",
         description: "A test",
         order: 1,
+        source: "sample",
         words: Array.from({ length: wordCount }, (_, index) => ({
           key: `word-${index}`,
           term: `word ${index}`,
@@ -96,9 +97,37 @@ describe("seed validation", () => {
     expect(() => validateSeed(sample, "test")).toThrow(/has 9 words, expected 8/);
   });
 
+  it("rejects a lesson with no source instead of defaulting silently", () => {
+    const seed = makeSeed(10);
+    delete (seed.lessons[0] as { source?: string }).source;
+
+    expect(() => validateSeed(seed, "test")).toThrow(
+      /lesson "test-lesson" must declare source/,
+    );
+  });
+
+  it("rejects draft provenance in lessons.json", () => {
+    const seed = makeSeed(10);
+    seed.lessons[0].source = "draft";
+
+    expect(() => validateSeed(seed, "test")).toThrow(
+      /is still a draft and cannot enter lessons.json/,
+    );
+  });
+
+  it("accepts draft provenance only when validating a drafts file", () => {
+    const seed = makeSeed(10);
+    seed.lessons[0].source = "draft";
+
+    expect(() =>
+      validateSeed(seed, "drafts/a1.json", { allowDraft: true }),
+    ).not.toThrow();
+  });
+
   it("passes the real lessons.json", () => {
     const seed = loadSeed();
     expect(seed.lessons.length).toBeGreaterThan(0);
+    expect(seed.lessons.every((lesson) => lesson.source === "sample")).toBe(true);
   });
 
   it("validates committed drafts with the same rules", () => {
@@ -108,7 +137,7 @@ describe("seed validation", () => {
     for (const file of readdirSync(drafts).filter((name) => name.endsWith(".json"))) {
       const path = join(drafts, file);
       const parsed = JSON.parse(readFileSync(path, "utf8")) as SeedFile;
-      expect(() => validateSeed(parsed, path)).not.toThrow();
+      expect(() => validateSeed(parsed, path, { allowDraft: true })).not.toThrow();
     }
   });
 });

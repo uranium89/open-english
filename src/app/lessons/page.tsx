@@ -27,6 +27,7 @@ export default async function LessonsPage({ searchParams }: LessonsPageProps) {
       title: true,
       description: true,
       level: true,
+      source: true,
       _count: { select: { words: true } },
     },
     orderBy: [{ level: "asc" }, { order: "asc" }],
