@@ -35,11 +35,11 @@ beforeAll(async () => {
       level: "A1",
       words: {
         create: [
-          { term: "one", meaning: "first number", order: 1 },
-          { term: "two", meaning: "second number", order: 2 },
-          { term: "three", meaning: "third number", order: 3 },
-          { term: "four", meaning: "fourth number", order: 4 },
-          { term: "five", meaning: "fifth number", order: 5 },
+          { key: "one", term: "one", meaning: "first number", order: 1 },
+          { key: "two", term: "two", meaning: "second number", order: 2 },
+          { key: "three", term: "three", meaning: "third number", order: 3 },
+          { key: "four", term: "four", meaning: "fourth number", order: 4 },
+          { key: "five", term: "five", meaning: "fifth number", order: 5 },
         ],
       },
     },
@@ -54,7 +54,7 @@ beforeAll(async () => {
       title: "Other practice test",
       level: "A1",
       words: {
-        create: [{ term: "six", meaning: "sixth number", order: 1 }],
+        create: [{ key: "six", term: "six", meaning: "sixth number", order: 1 }],
       },
     },
   });
@@ -111,7 +111,7 @@ describe("checkAnswer", () => {
 
   it("refuses a question word from another lesson", async () => {
     const outsider = await prisma.word.create({
-      data: { lessonId: otherLessonId, term: "eight", meaning: "eighth number", order: 1 },
+      data: { lessonId: otherLessonId, key: "eight", term: "eight", meaning: "eighth number", order: 1 },
     });
 
     await expect(
@@ -159,7 +159,7 @@ describe("recordAttempt", () => {
 
   it("ignores answers for words outside the lesson instead of inflating the score", async () => {
     const outsider = await prisma.word.create({
-      data: { lessonId: otherLessonId, term: "seven", meaning: "seventh number", order: 2 },
+      data: { lessonId: otherLessonId, key: "seven", term: "seven", meaning: "seventh number", order: 2 },
     });
 
     const result = await practice.recordAttempt({

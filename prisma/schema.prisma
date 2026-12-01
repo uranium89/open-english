@@ -82,6 +82,9 @@ model Lesson {
 model Word {
   id       String  @id @default(cuid())
   lessonId String
+  // Stable identity authored in the seed (S-010). `term` is display text and
+  // may be corrected without changing which row a learner's progress points at.
+  key      String
   term     String
   meaning  String
   example  String?
@@ -89,11 +92,9 @@ model Word {
   lesson   Lesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
   progress WordProgress[]
 
-  // Words are identified by their term within a lesson, so re-seeding updates
-  // rows in place instead of deleting and re-creating them (S-004 AC 8).
-  // The previous @@unique([lessonId, order]) was dropped because it made
-  // reordering a two-pass operation for no benefit.
-  @@unique([lessonId, term])
+  // Identity is (lessonId, key). `term` is deliberately not unique: it is
+  // display text, and a duplicate term must not make a rename fail.
+  @@unique([lessonId, key])
 }
 
 // Per-user state (S-004). updatedAt is read by the Sprint 3 streak: a day

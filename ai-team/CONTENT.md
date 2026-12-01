@@ -52,16 +52,16 @@ empty next to a level that has twelve.
 5. Unreviewed content never reaches `lessons.json`. The `source` field makes an
    unreviewed lesson impossible to mistake for real content at runtime.
 
-### Renaming a word is destructive — treat it as a content change, not a typo fix
+### Words are identified by `key`, not by `term`
 
-Words are identified by `(lessonId, term)`, which is what keeps learner progress
-attached across reseeds. That has one sharp edge: **changing a `term` in the seed
-file deletes the old word and its progress.** A learner who had learned `hello` loses
-that mark if the term is renamed to `hi`.
+Every word carries an authored `key` (lowercase words joined by dashes, unique
+within its lesson). The `key` is what keeps learner progress attached across
+reseeds; `term` is display text.
 
-So: fix a typo in `meaning` or `example` freely. To change a `term`, either accept
-that progress is lost and say so in the commit, or add the new term and retire the
-old one deliberately. Never rename silently in a bulk content pass.
+So: fix a typo in `term`, `meaning` or `example` freely — the row and every
+`WordProgress` mark survive. Changing a `key` is the destructive operation:
+the old word is deleted and its progress goes with it. Treat a `key` change as
+a deliberate content decision, never a bulk rename, and say so in the commit.
 
 ## Review checklist
 
