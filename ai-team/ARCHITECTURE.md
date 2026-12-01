@@ -53,4 +53,5 @@ ai-team/          # process artifacts
 - CI: none yet in repo; add `.github/workflows/quality.yml` running build/lint/test/audit/gitleaks/semgrep when scaffolding lands. gh unavailable → local commits.
 ## Decisions
 - ADRs in `ai-team/adr/`.
+- ADR-005: NextAuth v4 Credentials + JWT sessions (30 days), bcryptjs cost 12, provider-neutral Prisma schema. 🔴, see `ai-team/stories/S-002-auth/spec.md`.
 - 🔴 decision briefs in `ai-team/decisions/` (need stakeholder input).
