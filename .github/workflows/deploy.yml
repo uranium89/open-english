@@ -1,5 +1,8 @@
 name: Deploy to Vercel
 
+# Deploying needs three repository secrets: VERCEL_TOKEN, VERCEL_ORG_ID and
+# VERCEL_PROJECT_ID. Without them the deploy is skipped (workflow stays green)
+# instead of failing a job that cannot possibly succeed.
 on:
   push:
     branches: [main]
@@ -11,8 +14,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  preflight:
+    name: Check deploy secrets
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
+    steps:
+      - id: check
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ] && [ -n "$VERCEL_ORG_ID" ] && [ -n "$VERCEL_PROJECT_ID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Vercel deploy skipped::Add VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID as repository secrets to enable deploys."
+          fi
+
   deploy:
     name: Deploy
+    needs: preflight
+    if: needs.preflight.outputs.configured == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
