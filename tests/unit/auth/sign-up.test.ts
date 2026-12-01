@@ -66,6 +66,43 @@ describe("createAccount", () => {
     expect(mocks.create.mock.calls[0][0].data.name).toBeNull();
   });
 
+  it.each([
+    ["null", null],
+    ["undefined (field omitted)", undefined],
+    ["an empty string", ""],
+  ])("creates an account when the name is %s", async (_label, name) => {
+    mocks.findUnique.mockResolvedValue(null);
+    mocks.create.mockResolvedValue({ id: "new" });
+
+    const payload: Record<string, unknown> = {
+      email: "learner@example.com",
+      password: PASSWORD,
+    };
+    if (name !== undefined) payload.name = name;
+
+    const result = await createAccount(payload);
+
+    expect(result).toEqual({ ok: true });
+    expect(mocks.create).toHaveBeenCalledTimes(1);
+    expect(mocks.create.mock.calls[0][0].data.name).toBeNull();
+  });
+
+  it("still rejects a too-long name and creates nothing", async () => {
+    const result = await createAccount({
+      email: "learner@example.com",
+      password: PASSWORD,
+      name: "a".repeat(101),
+    });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error).toBe("invalid_input");
+      expect(result.fieldErrors?.name).toBe("Name is too long");
+    }
+    expect(mocks.findUnique).not.toHaveBeenCalled();
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
   it("returns email_taken for an existing email in different case (AC duplicate)", async () => {
     mocks.findUnique.mockResolvedValue({ id: "existing" });
 

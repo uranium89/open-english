@@ -35,7 +35,10 @@ export const nameSchema = z
   .string()
   .trim()
   .max(100, "Name is too long")
-  .optional()
+  // `.optional()` accepts `undefined` but rejects `null`, and an untouched
+  // form field arrives as `null`. `.nullish()` accepts both; the transform
+  // below then normalises "", null and undefined to one value: no name.
+  .nullish()
   .transform((value) => (value ? value : null));
 
 /** Body shared by client and server for sign-up (confirm handled client-side). */
