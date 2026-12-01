@@ -1,8 +1,9 @@
 "use client";
 
-import * as React from "react";
 import { Menu } from "lucide-react";
 
+import { UserMenu } from "@/components/layout/user-menu";
+import { navItems } from "@/components/layout/nav-items";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -12,7 +13,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { navItems } from "@/components/layout/nav-items";
 
 export function MobileNav() {
   return (
@@ -46,6 +46,9 @@ export function MobileNav() {
             ))}
           </ul>
         </nav>
+        <div className="mt-6 border-t pt-6">
+          <UserMenu variant="mobile" />
+        </div>
       </SheetContent>
     </Sheet>
   );
