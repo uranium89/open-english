@@ -143,6 +143,57 @@ describe("PracticeRunner", () => {
     });
   });
 
+  it("moves focus to the result heading, which survives the view swap (AC 6)", async () => {
+    submitPracticeAnswer.mockResolvedValue({
+      correct: true,
+      correctOptionId: "w1",
+    });
+    finishPractice.mockResolvedValue({ attemptId: "a1", score: 1, total: 1 });
+    render(
+      <PracticeRunner
+        lessonSlug="a1-greetings"
+        lessonTitle="Greetings"
+        questions={[questions[0]]}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "a greeting" }));
+    await screen.findByText("Correct.");
+    await clickWhenEnabled("See my score");
+
+    const heading = await screen.findByRole("heading", {
+      name: "Practice complete",
+    });
+    expect(heading).toHaveFocus();
+  });
+
+  it("offers a full reload to practise again, not a soft link that keeps state", async () => {
+    submitPracticeAnswer.mockResolvedValue({
+      correct: true,
+      correctOptionId: "w1",
+    });
+    finishPractice.mockResolvedValue({ attemptId: "a1", score: 1, total: 1 });
+    render(
+      <PracticeRunner
+        lessonSlug="a1-greetings"
+        lessonTitle="Greetings"
+        questions={[questions[0]]}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "a greeting" }));
+    await screen.findByText("Correct.");
+    await clickWhenEnabled("See my score");
+    await screen.findByText("Practice complete");
+
+    const again = screen.getByRole("link", { name: "Practise again" });
+    expect(again).toHaveAttribute("href", "/lessons/a1-greetings/practice");
+    // A plain anchor, not next/link: the client component's state (and the old
+    // question set) has to be gone before the next attempt starts.
+    expect(again.closest("[data-prefetch]")).toBeNull();
+    expect(again.tagName).toBe("A");
+  });
+
   it("announces feedback in a live region (AC 6)", async () => {
     submitPracticeAnswer.mockResolvedValue({
       correct: true,
