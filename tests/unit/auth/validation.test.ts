@@ -79,6 +79,47 @@ describe("name handling", () => {
     if (result.success) expect(result.data.name).toBeNull();
   });
 
+  it("accepts a null name, which is what an untouched field sends", () => {
+    const result = signUpSchema.safeParse({
+      email: "learner@example.com",
+      password: "a-good-password",
+      name: null,
+    });
+    expect(result.success).toBe(true);
+    if (result.success) expect(result.data.name).toBeNull();
+  });
+
+  it("accepts an absent name", () => {
+    const result = signUpSchema.safeParse({
+      email: "learner@example.com",
+      password: "a-good-password",
+    });
+    expect(result.success).toBe(true);
+    if (result.success) expect(result.data.name).toBeNull();
+  });
+
+  it("turns an empty string into null rather than storing it", () => {
+    const result = signUpSchema.safeParse({
+      email: "learner@example.com",
+      password: "a-good-password",
+      name: "",
+    });
+    expect(result.success).toBe(true);
+    if (result.success) expect(result.data.name).toBeNull();
+  });
+
+  it("still rejects a name that is present but too long", () => {
+    const result = signUpSchema.safeParse({
+      email: "learner@example.com",
+      password: "a-good-password",
+      name: "a".repeat(101),
+    });
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(toFieldErrors(result.error).name).toBe("Name is too long");
+    }
+  });
+
   it("keeps a real name trimmed", () => {
     const result = signUpSchema.safeParse({
       email: "learner@example.com",
