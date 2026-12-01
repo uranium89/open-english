@@ -46,6 +46,7 @@ export function PracticeRunner({
   const isLast = index === questions.length - 1;
   const nextRef = useRef<HTMLButtonElement>(null);
   const questionRef = useRef<HTMLHeadingElement>(null);
+  const resultRef = useRef<HTMLHeadingElement>(null);
   const shouldFocusQuestion = useRef(false);
 
   useEffect(() => {
@@ -58,6 +59,12 @@ export function PracticeRunner({
       questionRef.current?.focus();
     }
   }, [index]);
+
+  // The question view is replaced, so the button that had focus is gone.
+  // Move focus to the result heading instead of letting it fall to <body>.
+  useEffect(() => {
+    if (result) resultRef.current?.focus();
+  }, [result]);
 
   function choose(optionId: string) {
     if (feedback || pending) return;
@@ -105,10 +112,22 @@ export function PracticeRunner({
     });
   }
 
+  /**
+   * A soft link to the same URL keeps this component's state, so "Practise
+   * again" used to leave the learner on the score screen. A plain anchor
+   * reloads the route instead: new shuffled questions from the server (AC 5),
+   * and no prop swap under someone who has already started answering.
+   */
   if (result) {
     return (
       <div className="container max-w-2xl py-10 md:py-14">
-        <h1 className="text-3xl font-bold tracking-tight">Practice complete</h1>
+        <h1
+          ref={resultRef}
+          tabIndex={-1}
+          className="rounded-sm text-3xl font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          Practice complete
+        </h1>
         <p className="mt-4 text-lg">
           You scored{" "}
           <strong>
@@ -117,16 +136,14 @@ export function PracticeRunner({
           .
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
-          Scores are saved for your progress in a later story.
+          Your score is saved.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button asChild>
             <Link href={`/lessons/${lessonSlug}`}>Back to the lesson</Link>
           </Button>
-          <Button asChild variant="outline">
-            <Link href={`/lessons/${lessonSlug}/practice`}>
-              Practise again
-            </Link>
+          <Button variant="outline" asChild>
+            <a href={`/lessons/${lessonSlug}/practice`}>Practise again</a>
           </Button>
         </div>
       </div>
