@@ -1,8 +1,7 @@
 # Risk Register
 
 ## Gaps
-- **GitHub CLI not installed** (kickoff step 2): `gh` is unavailable in this environment. Story issues, project board, milestones and PRs fall back to local commits until `gh` is installed. Orchestrator to re-check before each sprint.
-- **Business interview unattended**: only the original request is known; all other guardrails are `UNKNOWN`. Every decision depending on them is 🔴 until the stakeholder answers.
+- **GitHub CLI installed**: `gh` 2.45.0 is now available (`/usr/bin/gh`). Earlier gap resolved; issues #1–#6 created via API. Re-check auth (`gh auth status`) before relying on PR workflows.- **Business interview unattended**: only the original request is known; all other guardrails are `UNKNOWN`. Every decision depending on them is 🔴 until the stakeholder answers.
 - **Security scanners not installed in this environment**: gitleaks, semgrep, osv-scanner, trivy are not available (no root/npm/node). Commands recorded in ARCHITECTURE.md Quality Gates; install in CI runner or dev container before first scan. `npm audit` requires Node + lockfile (none yet).
 - **No CI yet**: repository has no `.github/workflows`; quality gates run locally until scaffolding/CI is added.
 - **Container scanning (trivy) deferred**: no Dockerfile yet; add when containerization lands.
