@@ -1,9 +1,3 @@
-node_modules
-.next
-out
-build
-coverage
-.env*
-!.env.example
-*.log
-*.tsbuildinfo
+.next/
+node_modules/
+tsconfig.tsbuildinfo
