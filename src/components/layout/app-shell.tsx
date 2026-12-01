@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { navItems } from "@/components/layout/nav-items";
+import { UserMenu } from "@/components/layout/user-menu";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
@@ -30,6 +31,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </ul>
           </nav>
 
+          <div className="hidden md:block">
+            <UserMenu />
+          </div>
           <MobileNav />
         </div>
       </header>

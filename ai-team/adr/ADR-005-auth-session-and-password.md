@@ -34,3 +34,9 @@ S-002 needs email/password sign up, log in and log out on Next.js 14 (App Router
 
 ## Challenge (reviewer)
 To be filled by the reviewer before implementation: enumerate how JWT replay, per-instance rate limiting, sign-up email enumeration, bcrypt cost/DoS, and the SQLite→Postgres migration could fail in practice.
+
+## Implementation update (2026-12-01)
+Decision 1 changed from `next-auth@4` to **`next-auth@5.0.0-beta.32`** (Auth.js). Reason: v4.24.13 pulls `@auth/core@0.34.3`, which has 2 critical advisories with no fixed v4 release, and the project moved to Next 16 + React 19 (DEC-001). v5 uses patched `@auth/core@0.41.3` and supports Next 16. Credentials provider, Prisma adapter, JWT sessions (30 days), bcryptjs cost 12 and the generic-error rule are unchanged. Needs architect/PO ratification; details in `ai-team/stories/S-002-auth/impl-notes.md`.
+
+## Ratification (PO, 2026-12-01)
+ADR-005 deviation ratified: implemented with next-auth 5.0.0-beta.32 (Auth.js) instead of v4 to avoid 2 critical @auth/core advisories in v4. Credentials + Prisma + JWT design unchanged.
