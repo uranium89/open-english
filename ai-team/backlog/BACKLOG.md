@@ -9,7 +9,7 @@ Sprint 2 started 2026-12-01, ends 2026-12-07. See `ai-team/sprints/sprint-02/`.
 | S-001 | Design foundation (theme, tokens, base layout) | Done | high | low | — | 3 | 1 |
 | S-002 | User can sign up and log in | Done | high | high | — | 5 | 1 |
 | S-003 | Browse lesson catalog by level | Done | high | low | 3.2 | 3 | 2 |
-| S-004 | Complete a vocabulary lesson | Ready | high | low | 2.25 | 3 | 2 |
+| S-004 | Complete a vocabulary lesson | **Done** | high | low | 2.25 | 3 | 2 |
 | S-005 | Practice exercise with instant feedback | Ready | medium | low | 2.0 | 3 | 3 (not committed) |
 | S-006 | Track learning progress | Ready | medium | low | 1.8 | 5 | 3 (not committed) |
 
