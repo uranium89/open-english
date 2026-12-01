@@ -43,3 +43,44 @@ by a working agent on its own initiative.
 - 2026-12-02 — Sprint 3 opened. Planned under the throughput rule for the first time:
   6-point floor, 12-point ceiling, 8 in play. Release ordered first because it is the
   only item that turns two sprints of work into something shipped.
+
+## PR review — 2026-12-01 (Scrum Master)
+
+Three PRs open, all MERGEABLE with every required check green. Reviewed against the
+DoD, not against their descriptions.
+
+| PR | What it really changes | DoD | Verdict |
+|---|---|---|---|
+| [#21](https://github.com/uranium89/open-english/pull/21) `chore(deploy)` | Vercel + Neon Postgres, derived PG schema, CI job that fails when the schema moves without a migration | AC in #20; **no `sp` estimate on #20**; `Closes #20` | **Accept** — merge first. `chore` → no version bump, and it makes `main` the deployed truth |
+| [#19](https://github.com/uranium89/open-english/pull/19) `fix(S-005)` | `recordAttempt` counted answers, not words: one word ×12 scored "12 / 5" | Green, 120/120; **no linked issue** | **Accept** — cuts **v0.3.1** |
+| [#22](https://github.com/uranium89/open-english/pull/22) `fix(S-005)` | `/practice` 404 from nav + hero; "Practise again" kept client state | Green, 125/125; **no linked issue** | **Accept** — cuts **v0.3.2** if merged after #19 |
+
+Merge order: **#21 → #19 → #22**. #21 is infrastructure and touches the deploy path,
+so it should be the state `main` is in before any behaviour fix lands on production.
+#19 before #22 because a wrong score is a data-integrity defect and a dead link is a
+navigation defect; if only one merges today, it should be #19.
+
+**Two process gaps in this set, recorded rather than fixed quietly:**
+1. #19 and #22 have **no linked issue**, so both post-Done defects are invisible to
+   the sprint count and to `Closes #n`. Sprint 3 therefore has **2 defects found after
+   Done** that no metric currently reflects.
+2. Two `fix:` PRs from the same story produce **two patch releases** (v0.3.1, v0.3.2)
+   for one sprint. Correct per semantic-release, and worth knowing before it looks
+   like churn.
+
+**Not reviewed here:** the code itself. Every verdict rests on green checks, the diff
+file list, and the stated AC — the same standard that let the 3.8:1 chip through in
+S-003. The distinguishing evidence this time is that both fixes name the failing case
+and reproduce it in a test.
+
+## Milestone state — 2026-12-01
+
+| Milestone | Due | Open | Points open | Note |
+|---|---|---|---|---|
+| Sprint 3 | 2026-12-08 | 2 | 6 of 12 ceiling | description was stale (said practice comes after content) — rewritten; due date added |
+| Sprint 4 | 2026-12-15 | 6 | 8 | opened with the Product Owner's proposed scope; S-008/S-009 deliberately out |
+
+**Capacity check:** Sprint 3 has 6 points open against a 12-point ceiling, and only
+#23 (1 point) is actionable while content waits on the review loop. The A6 trigger
+from the Sprint 2 retro is therefore live: if the content batch does not clear review
+in two working days, the next sprint is cut to 2 days rather than padded.
