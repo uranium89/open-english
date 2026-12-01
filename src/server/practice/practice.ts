@@ -119,9 +119,10 @@ export type AttemptResult = {
 /**
  * Records a finished practice run.
  *
- * `total` is the lesson's word count, and `score` only counts answers whose
- * question and chosen option both exist — a tampered payload with invented ids
- * cannot inflate the score.
+ * `total` is the lesson's word count. `score` counts one answer per lesson
+ * word, so it cannot exceed `total` even if the payload repeats a word or
+ * carries ids that are not in this lesson. This is not an anti-cheat measure:
+ * the client knows the word id it answers, and practice is practice.
  */
 export async function recordAttempt({
   userId,
@@ -147,11 +148,24 @@ export async function recordAttempt({
       answer.chosenId.length > 0,
   );
 
+  // One answer per word. A repeated word (double submit, retry, tampered
+  // client) counts its first answer only, so the score can never exceed the
+  // lesson's word count. Without this, twelve copies of one correct word
+  // produced "12 / 5".
+  const firstAnswerByWord = new Map<string, { wordId: string; chosenId: string }>();
+  for (const answer of validAnswers) {
+    if (!firstAnswerByWord.has(answer.wordId)) {
+      firstAnswerByWord.set(answer.wordId, answer);
+    }
+  }
+  const scoredAnswers = [...firstAnswerByWord.values()];
+  const score = countCorrect(scoredAnswers);
+
   const attempt = await prisma.practiceAttempt.create({
     data: {
       userId,
       lessonId: lesson.id,
-      score: countCorrect(validAnswers),
+      score,
       total: lesson.words.length,
     },
     select: { id: true },
@@ -159,7 +173,7 @@ export async function recordAttempt({
 
   return {
     attemptId: attempt.id,
-    score: countCorrect(validAnswers),
+    score,
     total: lesson.words.length,
   };
 }

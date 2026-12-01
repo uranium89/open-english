@@ -187,4 +187,30 @@ describe("recordAttempt", () => {
     expect(attemptsA).toBe(1);
     expect(attemptsB).toBe(1);
   });
+
+  it("counts each word once when the payload repeats it", async () => {
+    // A double-submit, a retried request, or a tampered client can send the
+    // same word many times. Score is out of the lesson's word count, so a
+    // repeated word must not push it past that number.
+    const repeated = Array.from({ length: 12 }, () => ({
+      wordId: wordIds[0],
+      chosenId: wordIds[0],
+    }));
+
+    const result = await practice.recordAttempt({
+      userId: userA,
+      lessonSlug: "practice-test",
+      answers: repeated,
+    });
+
+    expect(result.total).toBe(5);
+    expect(result.score).toBe(1);
+
+    const stored = await prisma.practiceAttempt.findFirst({
+      where: { userId: userA },
+      orderBy: { createdAt: "desc" },
+    });
+    expect(stored?.score).toBe(1);
+    expect(stored?.score).toBeLessThanOrEqual(stored?.total ?? 0);
+  });
 });
