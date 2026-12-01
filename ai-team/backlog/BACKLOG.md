@@ -4,14 +4,33 @@ Last groomed: 2026-12-01 (Scrum Master) — all four open stories rewritten with
 Definition of Done, non-goals, technical notes and open questions.
 Sprint 2 started 2026-12-01, ends 2026-12-07. See `ai-team/sprints/sprint-02/`.
 
-| ID | Title | Status | Priority | Risk | WSJF | Sprint |
-|---|---|---|---|---|---|---|
-| S-001 | Design foundation (theme, tokens, base layout) | Done | high | low | — | 1 |
-| S-002 | User can sign up and log in | Done | high | high | — | 1 |
-| S-003 | Browse lesson catalog by level | **Done** | high | low | 3.2 | 2 |
-| S-004 | Complete a vocabulary lesson | Ready | high | low | 2.25 | 2 |
-| S-005 | Practice exercise with instant feedback | Ready | medium | low | 2.0 | 3 (not committed) |
-| S-006 | Track learning progress | Ready | medium | low | 1.8 | 3 (not committed) |
+| ID | Title | Status | Priority | Risk | WSJF | SP | Sprint |
+|---|---|---|---|---|---|---|---|
+| S-001 | Design foundation (theme, tokens, base layout) | Done | high | low | — | 3 | 1 |
+| S-002 | User can sign up and log in | Done | high | high | — | 5 | 1 |
+| S-003 | Browse lesson catalog by level | Done | high | low | 3.2 | 3 | 2 |
+| S-004 | Complete a vocabulary lesson | Ready | high | low | 2.25 | 3 | 2 |
+| S-005 | Practice exercise with instant feedback | Ready | medium | low | 2.0 | 3 | 3 (not committed) |
+| S-006 | Track learning progress | Ready | medium | low | 1.8 | 5 | 3 (not committed) |
+
+## Sizing basis (2026-12-01)
+
+`sp` labels are on the issues. Scale: **3 points ≈ one working day at the pace this
+team actually demonstrated**, measured rather than assumed — S-001, S-002 and S-003
+each landed in roughly one day. 5 = one day plus a genuinely uncertain piece.
+
+| Story | SP | Why |
+|---|---|---|
+| S-001 | 3 | one day, single concern |
+| S-002 | 5 | auth plus threat model, rate limiting, 45 tests |
+| S-003 | 3 | schema, migration, seed, catalog, tests — one day, confirmed |
+| S-004 | 3 | same size as S-003; the only extra is the authorisation test |
+| S-005 | 3 | one non-trivial piece (distractor generation), otherwise small |
+| S-006 | 5 | streak plus timezone is the uncertain part |
+
+S-003 was sized **after** it shipped, so it calibrates the scale rather than predicting
+it. S-004…S-006 are forecasts by analogy and get re-checked at the next refinement — if
+S-004 lands in half a day, the scale is pessimistic and the next plan should say so.
 
 ## Dependencies
 

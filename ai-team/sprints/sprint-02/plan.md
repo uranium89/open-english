@@ -14,9 +14,10 @@ goal is **not** met — the lesson is the value, the catalog is the enabler.
 - **5 working days**, 2026-12-01 → 2026-12-07. There was no cadence before this;
   one week is the default and becomes the baseline to adjust against after this
   sprint, not a guess presented as data.
-- Capacity: **2 stories**. Sprint 1 delivered 2 with no story points and no dates,
-  so there is no velocity figure. We plan on count, and Sprint 2 is the first
-  sprint with enough shape to start measuring.
+- Capacity: **2 stories = 6 points**, estimated 2026-12-01 (S-003 3, S-004 3).
+  Sprint 1 has no estimates and no dates, so there is still no velocity to plan
+  against; the 6 points are a first baseline, and the sprint review records the
+  first real velocity number this project has had.
 - **One non-story slot**, capped, and it must be named in the board to be used.
   It is currently unassigned. Sprint 1's CI work was real effort that appeared in
   no plan; that is what this slot prevents.
@@ -104,24 +105,27 @@ is still `0.1.0` and the only tag is `v0.1.0`. So today **neither** mechanism ca
 produce a release: semantic-release is not installed, and the channel rule forbids
 the manual tag the plan describes.
 
-Recommendation: wire semantic-release as the named consumer of the one non-story
-slot this sprint, and delete the manual-tag step from `PROCESS.md`; `feat:` commits
-then yield the MINOR bump to `0.2.0` on their own. Until the stakeholder decides,
-Sprint 2 can still reach its goal — it just cannot be *released*, which is exactly
-the kind of gap that should not be discovered at review.
+**Resolved in writing, not yet in code:** `PROCESS.md` now says semantic-release
+produces the release and that PR titles are `type(S-XXX): subject` — the convention
+change is the actual fix, because the story PRs are what land on `main` and their
+current titles (`S-003: …`) would make semantic-release release nothing while
+reporting success. `decisions/DEC-002-release-mechanism.md` carries the ready config
+(`.releaserc.json`, `release.yml` with `fetch-depth: 0`, and an optional PR-title
+check). Wiring it is the named consumer of the one non-story slot.
 
-## Sizing — missing, and it blocks the capacity rule
+Until it is wired, Sprint 2 can still reach its goal — it just cannot be *released*,
+which is exactly the kind of gap that should not be discovered at review.
 
-Checked at kickoff: no story carries a Fibonacci estimate, and no `sp:` labels
-exist in the repo. The channel rule requires `sp:1-8` in the Definition of Ready
-and sets capacity "from last 3 sprints' velocity", but with no estimates there is
-no velocity to compute — this sprint's capacity is a **story count (2) plus a slot**,
-which is a substitute, not the rule.
+## Sizing — added 2026-12-01
 
-I am not inventing numbers to fill the gap: an estimate I make up is worse than no
-estimate, because it makes the next plan look data-driven when it is not. Action:
-spend five minutes at the next daily sizing S-004, S-005 and S-006 at 1–8 Fibonacci,
-record it on the issues, and Sprint 3 planning becomes the first one with real numbers.
+Estimates now exist: `sp` labels on the issues, basis in `BACKLOG.md` § Sizing basis.
+Scale: 3 points ≈ one working day at the pace this team has actually shown (S-001,
+S-002, S-003 each landed in about a day). S-004 = 3, S-005 = 3, S-006 = 5.
+
+Honest limit: only S-003 was sized against observed work, and it was sized *after* it
+shipped. The rest are analogy. That is enough to start measuring velocity and not
+enough to trust for long — re-check at the next refinement, and if S-004 lands in half
+a day, the scale is pessimistic.
 
 ## Sprint Definition of Done (retro action R2)
 - Story PRs green on **all** CI checks before acceptance.
