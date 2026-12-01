@@ -1,0 +1,433 @@
+{
+  "note": "DRAFT A1 content, reviewed by the QC Lead on 2026-12-01 and PASSED on content quality. This is the authored source for the same lessons in lessons.json; `source` is `draft` here because a draft may not be seeded.",
+  "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "lessons": [
+    {
+      "slug": "a1-family-and-people",
+      "title": "Family and people",
+      "level": "A1",
+      "description": "Talk about the people in your family.",
+      "order": 3,
+      "source": "draft",
+      "words": [
+        {
+          "key": "mother",
+          "term": "mother",
+          "meaning": "your female parent",
+          "example": "My mother cooks dinner every night."
+        },
+        {
+          "key": "father",
+          "term": "father",
+          "meaning": "your male parent",
+          "example": "My father works in a bank."
+        },
+        {
+          "key": "sister",
+          "term": "sister",
+          "meaning": "a girl or woman with the same parents as you",
+          "example": "My sister is ten years old."
+        },
+        {
+          "key": "brother",
+          "term": "brother",
+          "meaning": "a boy or man with the same parents as you",
+          "example": "I have one brother and two sisters."
+        },
+        {
+          "key": "son",
+          "term": "son",
+          "meaning": "a male child of a parent",
+          "example": "Their son is at school today."
+        },
+        {
+          "key": "daughter",
+          "term": "daughter",
+          "meaning": "a female child of a parent",
+          "example": "My daughter likes to read."
+        },
+        {
+          "key": "grandmother",
+          "term": "grandmother",
+          "meaning": "the mother of your mother or father",
+          "example": "My grandmother lives in a small house."
+        },
+        {
+          "key": "baby",
+          "term": "baby",
+          "meaning": "a very young child",
+          "example": "My sister has a new baby."
+        },
+        {
+          "key": "parents",
+          "term": "parents",
+          "meaning": "your mother and father",
+          "example": "My parents live in a small town."
+        },
+        {
+          "key": "child",
+          "term": "child",
+          "meaning": "a young boy or girl",
+          "example": "Every child needs a safe home."
+        }
+      ]
+    },
+    {
+      "slug": "a1-food-and-drink",
+      "title": "Food and drink",
+      "level": "A1",
+      "description": "Name everyday food and say what you eat.",
+      "order": 4,
+      "source": "draft",
+      "words": [
+        {
+          "key": "bread",
+          "term": "bread",
+          "meaning": "a food that you eat in pieces, with butter or soup",
+          "example": "I eat bread with butter in the morning."
+        },
+        {
+          "key": "rice",
+          "term": "rice",
+          "meaning": "small white pieces of food that you cook and eat",
+          "example": "We eat rice with fish."
+        },
+        {
+          "key": "water",
+          "term": "water",
+          "meaning": "the clear liquid that we drink",
+          "example": "Please drink more water."
+        },
+        {
+          "key": "milk",
+          "term": "milk",
+          "meaning": "a white drink that comes from cows",
+          "example": "She drinks milk before bed."
+        },
+        {
+          "key": "egg",
+          "term": "egg",
+          "meaning": "a round food that comes from a chicken",
+          "example": "I want two eggs for breakfast."
+        },
+        {
+          "key": "fruit",
+          "term": "fruit",
+          "meaning": "food that grows on a plant, like apples",
+          "example": "I eat fruit every day."
+        },
+        {
+          "key": "meat",
+          "term": "meat",
+          "meaning": "food that comes from an animal, like chicken",
+          "example": "He does not eat meat."
+        },
+        {
+          "key": "soup",
+          "term": "soup",
+          "meaning": "a hot liquid food",
+          "example": "The soup is too hot to eat."
+        },
+        {
+          "key": "breakfast",
+          "term": "breakfast",
+          "meaning": "the first meal of the day",
+          "example": "I have breakfast at seven."
+        },
+        {
+          "key": "hungry",
+          "term": "hungry",
+          "meaning": "wanting to eat food",
+          "example": "The children are hungry now."
+        }
+      ]
+    },
+    {
+      "slug": "a1-home-and-rooms",
+      "title": "Home and rooms",
+      "level": "A1",
+      "description": "Describe your home and the things in it.",
+      "order": 5,
+      "source": "draft",
+      "words": [
+        {
+          "key": "house",
+          "term": "house",
+          "meaning": "a building where people live",
+          "example": "Their house has a red door."
+        },
+        {
+          "key": "room",
+          "term": "room",
+          "meaning": "a space inside a building with walls",
+          "example": "This room is very small."
+        },
+        {
+          "key": "kitchen",
+          "term": "kitchen",
+          "meaning": "the room where you cook",
+          "example": "She is in the kitchen."
+        },
+        {
+          "key": "bedroom",
+          "term": "bedroom",
+          "meaning": "the room where you sleep",
+          "example": "My bedroom has one window."
+        },
+        {
+          "key": "bathroom",
+          "term": "bathroom",
+          "meaning": "the room with a bath or shower",
+          "example": "The bathroom is next to the bedroom."
+        },
+        {
+          "key": "door",
+          "term": "door",
+          "meaning": "the thing you open to enter a room",
+          "example": "Please close the door."
+        },
+        {
+          "key": "window",
+          "term": "window",
+          "meaning": "glass in a wall that lets in light",
+          "example": "Open the window, please."
+        },
+        {
+          "key": "table",
+          "term": "table",
+          "meaning": "a thing with a flat top and four legs, where you eat",
+          "example": "The plates are on the table."
+        },
+        {
+          "key": "chair",
+          "term": "chair",
+          "meaning": "a thing that you sit on",
+          "example": "There is a chair by the window."
+        },
+        {
+          "key": "bed",
+          "term": "bed",
+          "meaning": "a thing in your room that you sleep on",
+          "example": "I go to bed at ten."
+        }
+      ]
+    },
+    {
+      "slug": "a1-daily-routine",
+      "title": "A normal day",
+      "level": "A1",
+      "description": "Say what you do during the day.",
+      "order": 6,
+      "source": "draft",
+      "words": [
+        {
+          "key": "wake-up",
+          "term": "wake up",
+          "meaning": "to stop sleeping",
+          "example": "I wake up at six every morning."
+        },
+        {
+          "key": "brush",
+          "term": "brush",
+          "meaning": "to clean your teeth with small, quick movements",
+          "example": "I brush my teeth every morning."
+        },
+        {
+          "key": "wash",
+          "term": "wash",
+          "meaning": "to clean something with water",
+          "example": "I wash my face every morning."
+        },
+        {
+          "key": "work",
+          "term": "work",
+          "meaning": "to do your job",
+          "example": "My father works in an office."
+        },
+        {
+          "key": "go-home",
+          "term": "go home",
+          "meaning": "to return to your house",
+          "example": "I go home at five."
+        },
+        {
+          "key": "sleep",
+          "term": "sleep",
+          "meaning": "to rest with your eyes closed",
+          "example": "The baby sleeps a lot."
+        },
+        {
+          "key": "morning",
+          "term": "morning",
+          "meaning": "the early part of the day",
+          "example": "I drink coffee in the morning."
+        },
+        {
+          "key": "evening",
+          "term": "evening",
+          "meaning": "the end of the day, before night",
+          "example": "We watch TV in the evening."
+        },
+        {
+          "key": "night",
+          "term": "night",
+          "meaning": "the dark part of the day",
+          "example": "It is very quiet at night."
+        },
+        {
+          "key": "early",
+          "term": "early",
+          "meaning": "before the usual time",
+          "example": "She arrives early every day."
+        }
+      ]
+    },
+    {
+      "slug": "a1-clothes",
+      "title": "Clothes",
+      "level": "A1",
+      "description": "Name the clothes you wear.",
+      "order": 7,
+      "source": "draft",
+      "words": [
+        {
+          "key": "shirt",
+          "term": "shirt",
+          "meaning": "clothing for the top of your body",
+          "example": "He wears a white shirt."
+        },
+        {
+          "key": "trousers",
+          "term": "trousers",
+          "meaning": "clothing for your legs",
+          "example": "These trousers are too long."
+        },
+        {
+          "key": "shoes",
+          "term": "shoes",
+          "meaning": "things that you wear on your feet",
+          "example": "My new shoes are black."
+        },
+        {
+          "key": "coat",
+          "term": "coat",
+          "meaning": "a warm piece of clothing for outside",
+          "example": "Wear a coat because it is cold."
+        },
+        {
+          "key": "hat",
+          "term": "hat",
+          "meaning": "clothing that you wear on your head",
+          "example": "She has a red hat."
+        },
+        {
+          "key": "dress",
+          "term": "dress",
+          "meaning": "clothing for a woman or girl",
+          "example": "My daughter wants that dress."
+        },
+        {
+          "key": "socks",
+          "term": "socks",
+          "meaning": "soft clothing for your feet",
+          "example": "I cannot find my socks."
+        },
+        {
+          "key": "wear",
+          "term": "wear",
+          "meaning": "to have clothes on your body",
+          "example": "I wear glasses at work."
+        },
+        {
+          "key": "pocket",
+          "term": "pocket",
+          "meaning": "a small bag in your clothes for your keys or money",
+          "example": "My keys are in my pocket."
+        },
+        {
+          "key": "bag",
+          "term": "bag",
+          "meaning": "something that you carry things in",
+          "example": "My bag is under the table."
+        }
+      ]
+    },
+    {
+      "slug": "a1-weather",
+      "title": "Weather",
+      "level": "A1",
+      "description": "Talk about the weather and the seasons.",
+      "order": 8,
+      "source": "draft",
+      "words": [
+        {
+          "key": "hot",
+          "term": "hot",
+          "meaning": "very warm, like the sun in summer",
+          "example": "It is very hot today."
+        },
+        {
+          "key": "cold",
+          "term": "cold",
+          "meaning": "not warm; like ice",
+          "example": "The water is too cold."
+        },
+        {
+          "key": "rain",
+          "term": "rain",
+          "meaning": "water that falls from the sky",
+          "example": "The rain starts in the afternoon."
+        },
+        {
+          "key": "snow",
+          "term": "snow",
+          "meaning": "soft white ice that falls from the sky",
+          "example": "Children love the snow."
+        },
+        {
+          "key": "sun",
+          "term": "sun",
+          "meaning": "the star that gives us light and heat",
+          "example": "The sun is very bright."
+        },
+        {
+          "key": "wind",
+          "term": "wind",
+          "meaning": "air that moves",
+          "example": "The wind is strong today."
+        },
+        {
+          "key": "cloud",
+          "term": "cloud",
+          "meaning": "a white or grey shape in the sky",
+          "example": "There is one cloud in the sky."
+        },
+        {
+          "key": "warm",
+          "term": "warm",
+          "meaning": "a little hot, in a pleasant way",
+          "example": "The evening is warm."
+        },
+        {
+          "key": "season",
+          "term": "season",
+          "meaning": "a part of the year with its own weather",
+          "example": "Winter is my favourite season."
+        },
+        {
+          "key": "umbrella",
+          "term": "umbrella",
+          "meaning": "a thing you hold to stay dry in rain",
+          "example": "Take an umbrella with you."
+        }
+      ]
+    }
+  ]
+}

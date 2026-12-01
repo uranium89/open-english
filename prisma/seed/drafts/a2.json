@@ -1,0 +1,433 @@
+{
+  "note": "DRAFT A2 content, reviewed by the QC Lead on 2026-12-01 and PASSED on content quality. This is the authored source for the same lessons in lessons.json; `source` is `draft` here because a draft may not be seeded.",
+  "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "lessons": [
+    {
+      "slug": "a2-buying-things",
+      "title": "Shopping and money",
+      "level": "A2",
+      "description": "Buy things and talk about prices.",
+      "order": 3,
+      "source": "draft",
+      "words": [
+        {
+          "key": "price",
+          "term": "price",
+          "meaning": "the amount of money that something costs",
+          "example": "The price is too high for me."
+        },
+        {
+          "key": "cheap",
+          "term": "cheap",
+          "meaning": "costing little money",
+          "example": "This bag is cheap but strong."
+        },
+        {
+          "key": "expensive",
+          "term": "expensive",
+          "meaning": "costing a lot of money",
+          "example": "That restaurant is very expensive."
+        },
+        {
+          "key": "receipt",
+          "term": "receipt",
+          "meaning": "paper that proves you paid",
+          "example": "Keep the receipt, please."
+        },
+        {
+          "key": "change",
+          "term": "change",
+          "meaning": "the money that you get back",
+          "example": "The shop gave me two euros in change."
+        },
+        {
+          "key": "try-on",
+          "term": "try on",
+          "meaning": "to put clothes on to see if they fit",
+          "example": "Can I try on these shoes?"
+        },
+        {
+          "key": "discount",
+          "term": "discount",
+          "meaning": "a lower price than usual",
+          "example": "There is a discount on all coats."
+        },
+        {
+          "key": "cash",
+          "term": "cash",
+          "meaning": "money in coins and notes",
+          "example": "I paid in cash."
+        },
+        {
+          "key": "queue",
+          "term": "queue",
+          "meaning": "a line of people who are waiting",
+          "example": "The queue at the shop is long."
+        },
+        {
+          "key": "refund",
+          "term": "refund",
+          "meaning": "money that a shop gives back to you",
+          "example": "I asked for a refund."
+        }
+      ]
+    },
+    {
+      "slug": "a2-getting-around",
+      "title": "Travel and directions",
+      "level": "A2",
+      "description": "Buy a ticket, ask the way and catch your train.",
+      "order": 4,
+      "source": "draft",
+      "words": [
+        {
+          "key": "station",
+          "term": "station",
+          "meaning": "a place where trains stop",
+          "example": "The station is near the hotel."
+        },
+        {
+          "key": "ticket",
+          "term": "ticket",
+          "meaning": "paper that lets you travel",
+          "example": "I bought two tickets to London."
+        },
+        {
+          "key": "turn-left",
+          "term": "turn left",
+          "meaning": "to go to your left side",
+          "example": "Turn left after the bank and walk straight."
+        },
+        {
+          "key": "turn-right",
+          "term": "turn right",
+          "meaning": "to go to your right side",
+          "example": "Turn right at the traffic lights."
+        },
+        {
+          "key": "platform",
+          "term": "platform",
+          "meaning": "the place where you get on a train",
+          "example": "The train leaves from platform three."
+        },
+        {
+          "key": "departure",
+          "term": "departure",
+          "meaning": "the time when a train or plane leaves",
+          "example": "The departure is at nine."
+        },
+        {
+          "key": "luggage",
+          "term": "luggage",
+          "meaning": "the bags that you take when you travel",
+          "example": "My luggage is very heavy."
+        },
+        {
+          "key": "map",
+          "term": "map",
+          "meaning": "a drawing of roads and places",
+          "example": "Let me check the map."
+        },
+        {
+          "key": "arrive",
+          "term": "arrive",
+          "meaning": "to reach a place",
+          "example": "We arrive in Paris at noon."
+        },
+        {
+          "key": "miss",
+          "term": "miss",
+          "meaning": "to be too late for something",
+          "example": "Run, or you will miss the train."
+        }
+      ]
+    },
+    {
+      "slug": "a2-health-and-body",
+      "title": "Health and body",
+      "level": "A2",
+      "description": "Say what hurts and talk to a doctor.",
+      "order": 5,
+      "source": "draft",
+      "words": [
+        {
+          "key": "headache",
+          "term": "headache",
+          "meaning": "a pain in your head",
+          "example": "I have a bad headache today."
+        },
+        {
+          "key": "medicine",
+          "term": "medicine",
+          "meaning": "something that you take when you are ill",
+          "example": "Take this medicine after dinner."
+        },
+        {
+          "key": "appointment",
+          "term": "appointment",
+          "meaning": "a fixed time to see someone",
+          "example": "I have an appointment with the doctor."
+        },
+        {
+          "key": "tired",
+          "term": "tired",
+          "meaning": "needing rest or sleep",
+          "example": "She looks tired after work."
+        },
+        {
+          "key": "rest",
+          "term": "rest",
+          "meaning": "to stop working for a time",
+          "example": "You should rest for an hour."
+        },
+        {
+          "key": "exercise",
+          "term": "exercise",
+          "meaning": "activity that makes your body strong",
+          "example": "Exercise is good for your body."
+        },
+        {
+          "key": "healthy",
+          "term": "healthy",
+          "meaning": "strong and not ill",
+          "example": "Fruit and vegetables keep you healthy."
+        },
+        {
+          "key": "pain",
+          "term": "pain",
+          "meaning": "a bad feeling in your body",
+          "example": "He has a pain in his back."
+        },
+        {
+          "key": "doctor",
+          "term": "doctor",
+          "meaning": "a person who helps people who are ill",
+          "example": "The doctor gave me some advice."
+        },
+        {
+          "key": "recover",
+          "term": "recover",
+          "meaning": "to become well again",
+          "example": "It takes a week to recover from a cold."
+        }
+      ]
+    },
+    {
+      "slug": "a2-work-and-study",
+      "title": "Work and study",
+      "level": "A2",
+      "description": "Talk about your job, your tasks and your training.",
+      "order": 6,
+      "source": "draft",
+      "words": [
+        {
+          "key": "office",
+          "term": "office",
+          "meaning": "a place where people work at desks",
+          "example": "She works in a small office."
+        },
+        {
+          "key": "meeting",
+          "term": "meeting",
+          "meaning": "a time when people talk about work",
+          "example": "The meeting starts at ten."
+        },
+        {
+          "key": "task",
+          "term": "task",
+          "meaning": "a piece of work that you must do",
+          "example": "This task takes about an hour."
+        },
+        {
+          "key": "report",
+          "term": "report",
+          "meaning": "a piece of writing about your work",
+          "example": "I finished the report last night."
+        },
+        {
+          "key": "training",
+          "term": "training",
+          "meaning": "teaching for a job or a skill",
+          "example": "New staff get two weeks of training."
+        },
+        {
+          "key": "apply",
+          "term": "apply",
+          "meaning": "to ask for a job in writing",
+          "example": "I want to apply for that job."
+        },
+        {
+          "key": "skill",
+          "term": "skill",
+          "meaning": "something that you can do well",
+          "example": "Writing is a useful skill."
+        },
+        {
+          "key": "part-time",
+          "term": "part-time",
+          "meaning": "working only some hours each week",
+          "example": "He has a part-time job."
+        },
+        {
+          "key": "manager",
+          "term": "manager",
+          "meaning": "the person in charge of a team",
+          "example": "My manager is very patient."
+        },
+        {
+          "key": "experience",
+          "term": "experience",
+          "meaning": "knowledge that comes from doing something",
+          "example": "She has five years of experience."
+        }
+      ]
+    },
+    {
+      "slug": "a2-free-time",
+      "title": "Free time",
+      "level": "A2",
+      "description": "Talk about hobbies and things you enjoy.",
+      "order": 7,
+      "source": "draft",
+      "words": [
+        {
+          "key": "hobby",
+          "term": "hobby",
+          "meaning": "something that you do for fun",
+          "example": "My hobby is taking photos."
+        },
+        {
+          "key": "prefer",
+          "term": "prefer",
+          "meaning": "to like one thing more than another",
+          "example": "I prefer tea to coffee."
+        },
+        {
+          "key": "enjoy",
+          "term": "enjoy",
+          "meaning": "to get pleasure from something",
+          "example": "We enjoy walking in the park."
+        },
+        {
+          "key": "join",
+          "term": "join",
+          "meaning": "to become part of a group",
+          "example": "Do you want to join our club?"
+        },
+        {
+          "key": "club",
+          "term": "club",
+          "meaning": "a group of people with one interest",
+          "example": "The chess club meets on Fridays."
+        },
+        {
+          "key": "member",
+          "term": "member",
+          "meaning": "a person who is in a group",
+          "example": "She is a member of the team."
+        },
+        {
+          "key": "competition",
+          "term": "competition",
+          "meaning": "an event where people try to win",
+          "example": "He won a singing competition."
+        },
+        {
+          "key": "concert",
+          "term": "concert",
+          "meaning": "an event where people play music",
+          "example": "We have tickets for the concert."
+        },
+        {
+          "key": "outdoor",
+          "term": "outdoor",
+          "meaning": "happening outside a building",
+          "example": "They like outdoor games."
+        },
+        {
+          "key": "relax",
+          "term": "relax",
+          "meaning": "to rest and feel calm",
+          "example": "I relax by listening to music."
+        }
+      ]
+    },
+    {
+      "slug": "a2-describing-people",
+      "title": "Describing people",
+      "level": "A2",
+      "description": "Describe what people look like and how they behave.",
+      "order": 8,
+      "source": "draft",
+      "words": [
+        {
+          "key": "friendly",
+          "term": "friendly",
+          "meaning": "kind and easy to talk to",
+          "example": "Our neighbour is very friendly."
+        },
+        {
+          "key": "quiet",
+          "term": "quiet",
+          "meaning": "not talking very much",
+          "example": "He is quiet but very kind."
+        },
+        {
+          "key": "funny",
+          "term": "funny",
+          "meaning": "making people laugh",
+          "example": "My uncle tells funny stories."
+        },
+        {
+          "key": "patient",
+          "term": "patient",
+          "meaning": "able to wait without getting angry",
+          "example": "A good teacher is patient."
+        },
+        {
+          "key": "tall",
+          "term": "tall",
+          "meaning": "having a long body from head to foot",
+          "example": "His brother is very tall."
+        },
+        {
+          "key": "curly",
+          "term": "curly",
+          "meaning": "having hair in curves or rings",
+          "example": "She has long curly hair."
+        },
+        {
+          "key": "beard",
+          "term": "beard",
+          "meaning": "hair that grows on a man's face",
+          "example": "He has a short grey beard."
+        },
+        {
+          "key": "polite",
+          "term": "polite",
+          "meaning": "behaving in a nice and correct way",
+          "example": "Always be polite to guests."
+        },
+        {
+          "key": "shy",
+          "term": "shy",
+          "meaning": "nervous about talking to people",
+          "example": "The boy is too shy to answer."
+        },
+        {
+          "key": "similar",
+          "term": "similar",
+          "meaning": "almost the same",
+          "example": "The two sisters look very similar."
+        }
+      ]
+    }
+  ]
+}

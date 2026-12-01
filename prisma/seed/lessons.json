@@ -1,6 +1,13 @@
 {
-  "note": "SAMPLE CONTENT — placeholder lessons so the catalog, the level filter and the empty state can be built and tested. Replace with sourced content before launch. C1 and C2 are intentionally absent so the empty state is exercised against real absence.",
-  "levels": ["A1", "A2", "B1", "B2", "C1", "C2"],
+  "note": "Mixed content. Eight `sample` lessons are placeholders kept so the level filter and the empty state stay testable; twelve `reviewed` lessons (A1 and A2) passed the CONTENT.md checklist with a named reviewer. C1 and C2 are intentionally absent so the empty state is exercised against real absence.",
+  "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
   "lessons": [
     {
       "slug": "a1-greetings-and-introductions",
@@ -10,14 +17,54 @@
       "description": "Sample lesson: say hello, give your name and ask simple questions.",
       "order": 1,
       "words": [
-        { "term": "hello", "key": "hello", "meaning": "a greeting used when you meet someone", "example": "Hello, I am Ana." },
-        { "term": "goodbye", "key": "goodbye", "meaning": "what you say when you leave", "example": "Goodbye, see you tomorrow." },
-        { "term": "name", "key": "name", "meaning": "the word people use for you", "example": "My name is Leo." },
-        { "term": "friend", "key": "friend", "meaning": "a person you like and know well", "example": "This is my friend Mia." },
-        { "term": "please", "key": "please", "meaning": "a polite word used when you ask for something", "example": "Please sit down." },
-        { "term": "thank you", "key": "thank-you", "meaning": "what you say when someone helps you", "example": "Thank you for the coffee." },
-        { "term": "sorry", "key": "sorry", "meaning": "a word used to apologise", "example": "Sorry, I am late." },
-        { "term": "nice to meet you", "key": "nice-to-meet-you", "meaning": "a greeting when you meet someone for the first time", "example": "Nice to meet you, Sara." }
+        {
+          "term": "hello",
+          "key": "hello",
+          "meaning": "a greeting used when you meet someone",
+          "example": "Hello, I am Ana."
+        },
+        {
+          "term": "goodbye",
+          "key": "goodbye",
+          "meaning": "what you say when you leave",
+          "example": "Goodbye, see you tomorrow."
+        },
+        {
+          "term": "name",
+          "key": "name",
+          "meaning": "the word people use for you",
+          "example": "My name is Leo."
+        },
+        {
+          "term": "friend",
+          "key": "friend",
+          "meaning": "a person you like and know well",
+          "example": "This is my friend Mia."
+        },
+        {
+          "term": "please",
+          "key": "please",
+          "meaning": "a polite word used when you ask for something",
+          "example": "Please sit down."
+        },
+        {
+          "term": "thank you",
+          "key": "thank-you",
+          "meaning": "what you say when someone helps you",
+          "example": "Thank you for the coffee."
+        },
+        {
+          "term": "sorry",
+          "key": "sorry",
+          "meaning": "a word used to apologise",
+          "example": "Sorry, I am late."
+        },
+        {
+          "term": "nice to meet you",
+          "key": "nice-to-meet-you",
+          "meaning": "a greeting when you meet someone for the first time",
+          "example": "Nice to meet you, Sara."
+        }
       ]
     },
     {
@@ -28,14 +75,54 @@
       "description": "Sample lesson: count to ten and talk about the days of the week.",
       "order": 2,
       "words": [
-        { "term": "one", "key": "one", "meaning": "the number 1", "example": "I have one sister." },
-        { "term": "two", "key": "two", "meaning": "the number 2", "example": "There are two cats." },
-        { "term": "three", "key": "three", "meaning": "the number 3", "example": "She has three books." },
-        { "term": "today", "key": "today", "meaning": "the day that is now", "example": "Today is Monday." },
-        { "term": "tomorrow", "key": "tomorrow", "meaning": "the day after today", "example": "See you tomorrow." },
-        { "term": "yesterday", "key": "yesterday", "meaning": "the day before today", "example": "Yesterday was Sunday." },
-        { "term": "week", "key": "week", "meaning": "seven days together", "example": "There are seven days in a week." },
-        { "term": "weekend", "key": "weekend", "meaning": "Saturday and Sunday", "example": "I rest at the weekend." }
+        {
+          "term": "one",
+          "key": "one",
+          "meaning": "the number 1",
+          "example": "I have one sister."
+        },
+        {
+          "term": "two",
+          "key": "two",
+          "meaning": "the number 2",
+          "example": "There are two cats."
+        },
+        {
+          "term": "three",
+          "key": "three",
+          "meaning": "the number 3",
+          "example": "She has three books."
+        },
+        {
+          "term": "today",
+          "key": "today",
+          "meaning": "the day that is now",
+          "example": "Today is Monday."
+        },
+        {
+          "term": "tomorrow",
+          "key": "tomorrow",
+          "meaning": "the day after today",
+          "example": "See you tomorrow."
+        },
+        {
+          "term": "yesterday",
+          "key": "yesterday",
+          "meaning": "the day before today",
+          "example": "Yesterday was Sunday."
+        },
+        {
+          "term": "week",
+          "key": "week",
+          "meaning": "seven days together",
+          "example": "There are seven days in a week."
+        },
+        {
+          "term": "weekend",
+          "key": "weekend",
+          "meaning": "Saturday and Sunday",
+          "example": "I rest at the weekend."
+        }
       ]
     },
     {
@@ -46,14 +133,54 @@
       "description": "Sample lesson: buy things, ask about prices and pay.",
       "order": 1,
       "words": [
-        { "term": "price", "key": "price", "meaning": "how much something costs", "example": "The price is too high." },
-        { "term": "cheap", "key": "cheap", "meaning": "not costing much money", "example": "This bag is cheap." },
-        { "term": "expensive", "key": "expensive", "meaning": "costing a lot of money", "example": "That phone is expensive." },
-        { "term": "receipt", "key": "receipt", "meaning": "a paper that shows what you paid", "example": "Keep the receipt, please." },
-        { "term": "cash", "key": "cash", "meaning": "money in notes and coins", "example": "I will pay in cash." },
-        { "term": "change", "key": "change", "meaning": "the money you get back when you pay too much", "example": "Here is your change." },
-        { "term": "discount", "key": "discount", "meaning": "a lower price than usual", "example": "There is a discount today." },
-        { "term": "queue", "key": "queue", "meaning": "a line of people waiting", "example": "The queue is very long." }
+        {
+          "term": "price",
+          "key": "price",
+          "meaning": "how much something costs",
+          "example": "The price is too high."
+        },
+        {
+          "term": "cheap",
+          "key": "cheap",
+          "meaning": "not costing much money",
+          "example": "This bag is cheap."
+        },
+        {
+          "term": "expensive",
+          "key": "expensive",
+          "meaning": "costing a lot of money",
+          "example": "That phone is expensive."
+        },
+        {
+          "term": "receipt",
+          "key": "receipt",
+          "meaning": "a paper that shows what you paid",
+          "example": "Keep the receipt, please."
+        },
+        {
+          "term": "cash",
+          "key": "cash",
+          "meaning": "money in notes and coins",
+          "example": "I will pay in cash."
+        },
+        {
+          "term": "change",
+          "key": "change",
+          "meaning": "the money you get back when you pay too much",
+          "example": "Here is your change."
+        },
+        {
+          "term": "discount",
+          "key": "discount",
+          "meaning": "a lower price than usual",
+          "example": "There is a discount today."
+        },
+        {
+          "term": "queue",
+          "key": "queue",
+          "meaning": "a line of people waiting",
+          "example": "The queue is very long."
+        }
       ]
     },
     {
@@ -64,14 +191,54 @@
       "description": "Sample lesson: ask for directions and use transport.",
       "order": 2,
       "words": [
-        { "term": "station", "key": "station", "meaning": "a place where trains or buses stop", "example": "The station is near the park." },
-        { "term": "ticket", "key": "ticket", "meaning": "a paper or card that lets you travel", "example": "I bought two tickets." },
-        { "term": "turn left", "key": "turn-left", "meaning": "go to the left side", "example": "Turn left at the bank." },
-        { "term": "turn right", "key": "turn-right", "meaning": "go to the right side", "example": "Turn right after the bridge." },
-        { "term": "straight ahead", "key": "straight-ahead", "meaning": "continue in the same direction", "example": "Go straight ahead for 200 metres." },
-        { "term": "nearby", "key": "nearby", "meaning": "not far away", "example": "Is there a hotel nearby?" },
-        { "term": "platform", "key": "platform", "meaning": "the place where you wait for a train", "example": "The train leaves from platform 3." },
-        { "term": "luggage", "key": "luggage", "meaning": "the bags you take when you travel", "example": "My luggage is very heavy." }
+        {
+          "term": "station",
+          "key": "station",
+          "meaning": "a place where trains or buses stop",
+          "example": "The station is near the park."
+        },
+        {
+          "term": "ticket",
+          "key": "ticket",
+          "meaning": "a paper or card that lets you travel",
+          "example": "I bought two tickets."
+        },
+        {
+          "term": "turn left",
+          "key": "turn-left",
+          "meaning": "go to the left side",
+          "example": "Turn left at the bank."
+        },
+        {
+          "term": "turn right",
+          "key": "turn-right",
+          "meaning": "go to the right side",
+          "example": "Turn right after the bridge."
+        },
+        {
+          "term": "straight ahead",
+          "key": "straight-ahead",
+          "meaning": "continue in the same direction",
+          "example": "Go straight ahead for 200 metres."
+        },
+        {
+          "term": "nearby",
+          "key": "nearby",
+          "meaning": "not far away",
+          "example": "Is there a hotel nearby?"
+        },
+        {
+          "term": "platform",
+          "key": "platform",
+          "meaning": "the place where you wait for a train",
+          "example": "The train leaves from platform 3."
+        },
+        {
+          "term": "luggage",
+          "key": "luggage",
+          "meaning": "the bags you take when you travel",
+          "example": "My luggage is very heavy."
+        }
       ]
     },
     {
@@ -82,14 +249,54 @@
       "description": "Sample lesson: take part in a meeting and talk about work.",
       "order": 1,
       "words": [
-        { "term": "agenda", "key": "agenda", "meaning": "a list of things to discuss in a meeting", "example": "The agenda has four points." },
-        { "term": "deadline", "key": "deadline", "meaning": "the time by which work must be finished", "example": "The deadline is Friday." },
-        { "term": "colleague", "key": "colleague", "meaning": "a person you work with", "example": "My colleague is on holiday." },
-        { "term": "to postpone", "key": "to-postpone", "meaning": "to move something to a later time", "example": "We postponed the meeting." },
-        { "term": "to follow up", "key": "to-follow-up", "meaning": "to check something again later", "example": "I will follow up by email." },
-        { "term": "update", "key": "update", "meaning": "new information about a situation", "example": "Can you give me an update?" },
-        { "term": "to agree on", "key": "to-agree-on", "meaning": "to decide something together", "example": "We agreed on a plan." },
-        { "term": "workload", "key": "workload", "meaning": "the amount of work a person has", "example": "Her workload is heavy this week." }
+        {
+          "term": "agenda",
+          "key": "agenda",
+          "meaning": "a list of things to discuss in a meeting",
+          "example": "The agenda has four points."
+        },
+        {
+          "term": "deadline",
+          "key": "deadline",
+          "meaning": "the time by which work must be finished",
+          "example": "The deadline is Friday."
+        },
+        {
+          "term": "colleague",
+          "key": "colleague",
+          "meaning": "a person you work with",
+          "example": "My colleague is on holiday."
+        },
+        {
+          "term": "to postpone",
+          "key": "to-postpone",
+          "meaning": "to move something to a later time",
+          "example": "We postponed the meeting."
+        },
+        {
+          "term": "to follow up",
+          "key": "to-follow-up",
+          "meaning": "to check something again later",
+          "example": "I will follow up by email."
+        },
+        {
+          "term": "update",
+          "key": "update",
+          "meaning": "new information about a situation",
+          "example": "Can you give me an update?"
+        },
+        {
+          "term": "to agree on",
+          "key": "to-agree-on",
+          "meaning": "to decide something together",
+          "example": "We agreed on a plan."
+        },
+        {
+          "term": "workload",
+          "key": "workload",
+          "meaning": "the amount of work a person has",
+          "example": "Her workload is heavy this week."
+        }
       ]
     },
     {
@@ -100,14 +307,54 @@
       "description": "Sample lesson: describe routines, sleep and exercise.",
       "order": 2,
       "words": [
-        { "term": "routine", "key": "routine", "meaning": "the things you do regularly", "example": "My morning routine is simple." },
-        { "term": "to give up", "key": "to-give-up", "meaning": "to stop doing something", "example": "He gave up sugar." },
-        { "term": "balanced diet", "key": "balanced-diet", "meaning": "food that keeps you healthy", "example": "A balanced diet has fruit and vegetables." },
-        { "term": "to work out", "key": "to-work-out", "meaning": "to exercise", "example": "I work out three times a week." },
-        { "term": "stress", "key": "stress", "meaning": "worry caused by a difficult situation", "example": "Exercise reduces stress." },
-        { "term": "to catch a cold", "key": "to-catch-a-cold", "meaning": "to become ill with a cold", "example": "I caught a cold last winter." },
-        { "term": "recovery", "key": "recovery", "meaning": "the time when you get healthy again", "example": "Recovery takes a few days." },
-        { "term": "to stay up", "key": "to-stay-up", "meaning": "to go to bed late", "example": "Do not stay up too late." }
+        {
+          "term": "routine",
+          "key": "routine",
+          "meaning": "the things you do regularly",
+          "example": "My morning routine is simple."
+        },
+        {
+          "term": "to give up",
+          "key": "to-give-up",
+          "meaning": "to stop doing something",
+          "example": "He gave up sugar."
+        },
+        {
+          "term": "balanced diet",
+          "key": "balanced-diet",
+          "meaning": "food that keeps you healthy",
+          "example": "A balanced diet has fruit and vegetables."
+        },
+        {
+          "term": "to work out",
+          "key": "to-work-out",
+          "meaning": "to exercise",
+          "example": "I work out three times a week."
+        },
+        {
+          "term": "stress",
+          "key": "stress",
+          "meaning": "worry caused by a difficult situation",
+          "example": "Exercise reduces stress."
+        },
+        {
+          "term": "to catch a cold",
+          "key": "to-catch-a-cold",
+          "meaning": "to become ill with a cold",
+          "example": "I caught a cold last winter."
+        },
+        {
+          "term": "recovery",
+          "key": "recovery",
+          "meaning": "the time when you get healthy again",
+          "example": "Recovery takes a few days."
+        },
+        {
+          "term": "to stay up",
+          "key": "to-stay-up",
+          "meaning": "to go to bed late",
+          "example": "Do not stay up too late."
+        }
       ]
     },
     {
@@ -118,14 +365,54 @@
       "description": "Sample lesson: talk about the news and give an opinion.",
       "order": 1,
       "words": [
-        { "term": "headline", "key": "headline", "meaning": "the title of a news story", "example": "The headline was misleading." },
-        { "term": "bias", "key": "bias", "meaning": "an unfair preference for one side", "example": "The article shows clear bias." },
-        { "term": "to verify", "key": "to-verify", "meaning": "to check that something is true", "example": "We need to verify the source." },
-        { "term": "credible", "key": "credible", "meaning": "able to be believed", "example": "That website is not credible." },
-        { "term": "to take sides", "key": "to-take-sides", "meaning": "to support one group in a disagreement", "example": "The report does not take sides." },
-        { "term": "widespread", "key": "widespread", "meaning": "found in many places", "example": "The rumour was widespread." },
-        { "term": "to be biased towards", "key": "to-be-biased-towards", "meaning": "to favour someone unfairly", "example": "The coverage was biased towards one candidate." },
-        { "term": "to weigh up", "key": "to-weigh-up", "meaning": "to compare the good and bad points", "example": "Weigh up the arguments first." }
+        {
+          "term": "headline",
+          "key": "headline",
+          "meaning": "the title of a news story",
+          "example": "The headline was misleading."
+        },
+        {
+          "term": "bias",
+          "key": "bias",
+          "meaning": "an unfair preference for one side",
+          "example": "The article shows clear bias."
+        },
+        {
+          "term": "to verify",
+          "key": "to-verify",
+          "meaning": "to check that something is true",
+          "example": "We need to verify the source."
+        },
+        {
+          "term": "credible",
+          "key": "credible",
+          "meaning": "able to be believed",
+          "example": "That website is not credible."
+        },
+        {
+          "term": "to take sides",
+          "key": "to-take-sides",
+          "meaning": "to support one group in a disagreement",
+          "example": "The report does not take sides."
+        },
+        {
+          "term": "widespread",
+          "key": "widespread",
+          "meaning": "found in many places",
+          "example": "The rumour was widespread."
+        },
+        {
+          "term": "to be biased towards",
+          "key": "to-be-biased-towards",
+          "meaning": "to favour someone unfairly",
+          "example": "The coverage was biased towards one candidate."
+        },
+        {
+          "term": "to weigh up",
+          "key": "to-weigh-up",
+          "meaning": "to compare the good and bad points",
+          "example": "Weigh up the arguments first."
+        }
       ]
     },
     {
@@ -136,14 +423,894 @@
       "description": "Sample lesson: discuss sustainability and public policy.",
       "order": 2,
       "words": [
-        { "term": "sustainability", "key": "sustainability", "meaning": "using resources without destroying them", "example": "Sustainability is central to the plan." },
-        { "term": "emissions", "key": "emissions", "meaning": "gas released into the air", "example": "Emissions fell last year." },
-        { "term": "to phase out", "key": "to-phase-out", "meaning": "to remove something gradually", "example": "They will phase out petrol cars." },
-        { "term": "renewable", "key": "renewable", "meaning": "able to be replaced naturally", "example": "Wind is a renewable energy source." },
-        { "term": "policy", "key": "policy", "meaning": "an official plan of action", "example": "The policy starts in January." },
-        { "term": "to tackle", "key": "to-tackle", "meaning": "to deal with a problem", "example": "We must tackle air pollution." },
-        { "term": "trade-off", "key": "trade-off", "meaning": "a balance between two competing things", "example": "There is a trade-off between cost and speed." },
-        { "term": "to raise awareness", "key": "to-raise-awareness", "meaning": "to make more people know about something", "example": "The campaign raised awareness of recycling." }
+        {
+          "term": "sustainability",
+          "key": "sustainability",
+          "meaning": "using resources without destroying them",
+          "example": "Sustainability is central to the plan."
+        },
+        {
+          "term": "emissions",
+          "key": "emissions",
+          "meaning": "gas released into the air",
+          "example": "Emissions fell last year."
+        },
+        {
+          "term": "to phase out",
+          "key": "to-phase-out",
+          "meaning": "to remove something gradually",
+          "example": "They will phase out petrol cars."
+        },
+        {
+          "term": "renewable",
+          "key": "renewable",
+          "meaning": "able to be replaced naturally",
+          "example": "Wind is a renewable energy source."
+        },
+        {
+          "term": "policy",
+          "key": "policy",
+          "meaning": "an official plan of action",
+          "example": "The policy starts in January."
+        },
+        {
+          "term": "to tackle",
+          "key": "to-tackle",
+          "meaning": "to deal with a problem",
+          "example": "We must tackle air pollution."
+        },
+        {
+          "term": "trade-off",
+          "key": "trade-off",
+          "meaning": "a balance between two competing things",
+          "example": "There is a trade-off between cost and speed."
+        },
+        {
+          "term": "to raise awareness",
+          "key": "to-raise-awareness",
+          "meaning": "to make more people know about something",
+          "example": "The campaign raised awareness of recycling."
+        }
+      ]
+    },
+    {
+      "slug": "a1-family-and-people",
+      "title": "Family and people",
+      "level": "A1",
+      "description": "Talk about the people in your family.",
+      "order": 3,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "mother",
+          "term": "mother",
+          "meaning": "your female parent",
+          "example": "My mother cooks dinner every night."
+        },
+        {
+          "key": "father",
+          "term": "father",
+          "meaning": "your male parent",
+          "example": "My father works in a bank."
+        },
+        {
+          "key": "sister",
+          "term": "sister",
+          "meaning": "a girl or woman with the same parents as you",
+          "example": "My sister is ten years old."
+        },
+        {
+          "key": "brother",
+          "term": "brother",
+          "meaning": "a boy or man with the same parents as you",
+          "example": "I have one brother and two sisters."
+        },
+        {
+          "key": "son",
+          "term": "son",
+          "meaning": "a male child of a parent",
+          "example": "Their son is at school today."
+        },
+        {
+          "key": "daughter",
+          "term": "daughter",
+          "meaning": "a female child of a parent",
+          "example": "My daughter likes to read."
+        },
+        {
+          "key": "grandmother",
+          "term": "grandmother",
+          "meaning": "the mother of your mother or father",
+          "example": "My grandmother lives in a small house."
+        },
+        {
+          "key": "baby",
+          "term": "baby",
+          "meaning": "a very young child",
+          "example": "My sister has a new baby."
+        },
+        {
+          "key": "parents",
+          "term": "parents",
+          "meaning": "your mother and father",
+          "example": "My parents live in a small town."
+        },
+        {
+          "key": "child",
+          "term": "child",
+          "meaning": "a young boy or girl",
+          "example": "Every child needs a safe home."
+        }
+      ]
+    },
+    {
+      "slug": "a1-food-and-drink",
+      "title": "Food and drink",
+      "level": "A1",
+      "description": "Name everyday food and say what you eat.",
+      "order": 4,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "bread",
+          "term": "bread",
+          "meaning": "a food that you eat in pieces, with butter or soup",
+          "example": "I eat bread with butter in the morning."
+        },
+        {
+          "key": "rice",
+          "term": "rice",
+          "meaning": "small white pieces of food that you cook and eat",
+          "example": "We eat rice with fish."
+        },
+        {
+          "key": "water",
+          "term": "water",
+          "meaning": "the clear liquid that we drink",
+          "example": "Please drink more water."
+        },
+        {
+          "key": "milk",
+          "term": "milk",
+          "meaning": "a white drink that comes from cows",
+          "example": "She drinks milk before bed."
+        },
+        {
+          "key": "egg",
+          "term": "egg",
+          "meaning": "a round food that comes from a chicken",
+          "example": "I want two eggs for breakfast."
+        },
+        {
+          "key": "fruit",
+          "term": "fruit",
+          "meaning": "food that grows on a plant, like apples",
+          "example": "I eat fruit every day."
+        },
+        {
+          "key": "meat",
+          "term": "meat",
+          "meaning": "food that comes from an animal, like chicken",
+          "example": "He does not eat meat."
+        },
+        {
+          "key": "soup",
+          "term": "soup",
+          "meaning": "a hot liquid food",
+          "example": "The soup is too hot to eat."
+        },
+        {
+          "key": "breakfast",
+          "term": "breakfast",
+          "meaning": "the first meal of the day",
+          "example": "I have breakfast at seven."
+        },
+        {
+          "key": "hungry",
+          "term": "hungry",
+          "meaning": "wanting to eat food",
+          "example": "The children are hungry now."
+        }
+      ]
+    },
+    {
+      "slug": "a1-home-and-rooms",
+      "title": "Home and rooms",
+      "level": "A1",
+      "description": "Describe your home and the things in it.",
+      "order": 5,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "house",
+          "term": "house",
+          "meaning": "a building where people live",
+          "example": "Their house has a red door."
+        },
+        {
+          "key": "room",
+          "term": "room",
+          "meaning": "a space inside a building with walls",
+          "example": "This room is very small."
+        },
+        {
+          "key": "kitchen",
+          "term": "kitchen",
+          "meaning": "the room where you cook",
+          "example": "She is in the kitchen."
+        },
+        {
+          "key": "bedroom",
+          "term": "bedroom",
+          "meaning": "the room where you sleep",
+          "example": "My bedroom has one window."
+        },
+        {
+          "key": "bathroom",
+          "term": "bathroom",
+          "meaning": "the room with a bath or shower",
+          "example": "The bathroom is next to the bedroom."
+        },
+        {
+          "key": "door",
+          "term": "door",
+          "meaning": "the thing you open to enter a room",
+          "example": "Please close the door."
+        },
+        {
+          "key": "window",
+          "term": "window",
+          "meaning": "glass in a wall that lets in light",
+          "example": "Open the window, please."
+        },
+        {
+          "key": "table",
+          "term": "table",
+          "meaning": "a thing with a flat top and four legs, where you eat",
+          "example": "The plates are on the table."
+        },
+        {
+          "key": "chair",
+          "term": "chair",
+          "meaning": "a thing that you sit on",
+          "example": "There is a chair by the window."
+        },
+        {
+          "key": "bed",
+          "term": "bed",
+          "meaning": "a thing in your room that you sleep on",
+          "example": "I go to bed at ten."
+        }
+      ]
+    },
+    {
+      "slug": "a1-daily-routine",
+      "title": "A normal day",
+      "level": "A1",
+      "description": "Say what you do during the day.",
+      "order": 6,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "wake-up",
+          "term": "wake up",
+          "meaning": "to stop sleeping",
+          "example": "I wake up at six every morning."
+        },
+        {
+          "key": "brush",
+          "term": "brush",
+          "meaning": "to clean your teeth with small, quick movements",
+          "example": "I brush my teeth every morning."
+        },
+        {
+          "key": "wash",
+          "term": "wash",
+          "meaning": "to clean something with water",
+          "example": "I wash my face every morning."
+        },
+        {
+          "key": "work",
+          "term": "work",
+          "meaning": "to do your job",
+          "example": "My father works in an office."
+        },
+        {
+          "key": "go-home",
+          "term": "go home",
+          "meaning": "to return to your house",
+          "example": "I go home at five."
+        },
+        {
+          "key": "sleep",
+          "term": "sleep",
+          "meaning": "to rest with your eyes closed",
+          "example": "The baby sleeps a lot."
+        },
+        {
+          "key": "morning",
+          "term": "morning",
+          "meaning": "the early part of the day",
+          "example": "I drink coffee in the morning."
+        },
+        {
+          "key": "evening",
+          "term": "evening",
+          "meaning": "the end of the day, before night",
+          "example": "We watch TV in the evening."
+        },
+        {
+          "key": "night",
+          "term": "night",
+          "meaning": "the dark part of the day",
+          "example": "It is very quiet at night."
+        },
+        {
+          "key": "early",
+          "term": "early",
+          "meaning": "before the usual time",
+          "example": "She arrives early every day."
+        }
+      ]
+    },
+    {
+      "slug": "a1-clothes",
+      "title": "Clothes",
+      "level": "A1",
+      "description": "Name the clothes you wear.",
+      "order": 7,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "shirt",
+          "term": "shirt",
+          "meaning": "clothing for the top of your body",
+          "example": "He wears a white shirt."
+        },
+        {
+          "key": "trousers",
+          "term": "trousers",
+          "meaning": "clothing for your legs",
+          "example": "These trousers are too long."
+        },
+        {
+          "key": "shoes",
+          "term": "shoes",
+          "meaning": "things that you wear on your feet",
+          "example": "My new shoes are black."
+        },
+        {
+          "key": "coat",
+          "term": "coat",
+          "meaning": "a warm piece of clothing for outside",
+          "example": "Wear a coat because it is cold."
+        },
+        {
+          "key": "hat",
+          "term": "hat",
+          "meaning": "clothing that you wear on your head",
+          "example": "She has a red hat."
+        },
+        {
+          "key": "dress",
+          "term": "dress",
+          "meaning": "clothing for a woman or girl",
+          "example": "My daughter wants that dress."
+        },
+        {
+          "key": "socks",
+          "term": "socks",
+          "meaning": "soft clothing for your feet",
+          "example": "I cannot find my socks."
+        },
+        {
+          "key": "wear",
+          "term": "wear",
+          "meaning": "to have clothes on your body",
+          "example": "I wear glasses at work."
+        },
+        {
+          "key": "pocket",
+          "term": "pocket",
+          "meaning": "a small bag in your clothes for your keys or money",
+          "example": "My keys are in my pocket."
+        },
+        {
+          "key": "bag",
+          "term": "bag",
+          "meaning": "something that you carry things in",
+          "example": "My bag is under the table."
+        }
+      ]
+    },
+    {
+      "slug": "a1-weather",
+      "title": "Weather",
+      "level": "A1",
+      "description": "Talk about the weather and the seasons.",
+      "order": 8,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "hot",
+          "term": "hot",
+          "meaning": "very warm, like the sun in summer",
+          "example": "It is very hot today."
+        },
+        {
+          "key": "cold",
+          "term": "cold",
+          "meaning": "not warm; like ice",
+          "example": "The water is too cold."
+        },
+        {
+          "key": "rain",
+          "term": "rain",
+          "meaning": "water that falls from the sky",
+          "example": "The rain starts in the afternoon."
+        },
+        {
+          "key": "snow",
+          "term": "snow",
+          "meaning": "soft white ice that falls from the sky",
+          "example": "Children love the snow."
+        },
+        {
+          "key": "sun",
+          "term": "sun",
+          "meaning": "the star that gives us light and heat",
+          "example": "The sun is very bright."
+        },
+        {
+          "key": "wind",
+          "term": "wind",
+          "meaning": "air that moves",
+          "example": "The wind is strong today."
+        },
+        {
+          "key": "cloud",
+          "term": "cloud",
+          "meaning": "a white or grey shape in the sky",
+          "example": "There is one cloud in the sky."
+        },
+        {
+          "key": "warm",
+          "term": "warm",
+          "meaning": "a little hot, in a pleasant way",
+          "example": "The evening is warm."
+        },
+        {
+          "key": "season",
+          "term": "season",
+          "meaning": "a part of the year with its own weather",
+          "example": "Winter is my favourite season."
+        },
+        {
+          "key": "umbrella",
+          "term": "umbrella",
+          "meaning": "a thing you hold to stay dry in rain",
+          "example": "Take an umbrella with you."
+        }
+      ]
+    },
+    {
+      "slug": "a2-buying-things",
+      "title": "Shopping and money",
+      "level": "A2",
+      "description": "Buy things and talk about prices.",
+      "order": 3,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "price",
+          "term": "price",
+          "meaning": "the amount of money that something costs",
+          "example": "The price is too high for me."
+        },
+        {
+          "key": "cheap",
+          "term": "cheap",
+          "meaning": "costing little money",
+          "example": "This bag is cheap but strong."
+        },
+        {
+          "key": "expensive",
+          "term": "expensive",
+          "meaning": "costing a lot of money",
+          "example": "That restaurant is very expensive."
+        },
+        {
+          "key": "receipt",
+          "term": "receipt",
+          "meaning": "paper that proves you paid",
+          "example": "Keep the receipt, please."
+        },
+        {
+          "key": "change",
+          "term": "change",
+          "meaning": "the money that you get back",
+          "example": "The shop gave me two euros in change."
+        },
+        {
+          "key": "try-on",
+          "term": "try on",
+          "meaning": "to put clothes on to see if they fit",
+          "example": "Can I try on these shoes?"
+        },
+        {
+          "key": "discount",
+          "term": "discount",
+          "meaning": "a lower price than usual",
+          "example": "There is a discount on all coats."
+        },
+        {
+          "key": "cash",
+          "term": "cash",
+          "meaning": "money in coins and notes",
+          "example": "I paid in cash."
+        },
+        {
+          "key": "queue",
+          "term": "queue",
+          "meaning": "a line of people who are waiting",
+          "example": "The queue at the shop is long."
+        },
+        {
+          "key": "refund",
+          "term": "refund",
+          "meaning": "money that a shop gives back to you",
+          "example": "I asked for a refund."
+        }
+      ]
+    },
+    {
+      "slug": "a2-getting-around",
+      "title": "Travel and directions",
+      "level": "A2",
+      "description": "Buy a ticket, ask the way and catch your train.",
+      "order": 4,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "station",
+          "term": "station",
+          "meaning": "a place where trains stop",
+          "example": "The station is near the hotel."
+        },
+        {
+          "key": "ticket",
+          "term": "ticket",
+          "meaning": "paper that lets you travel",
+          "example": "I bought two tickets to London."
+        },
+        {
+          "key": "turn-left",
+          "term": "turn left",
+          "meaning": "to go to your left side",
+          "example": "Turn left after the bank and walk straight."
+        },
+        {
+          "key": "turn-right",
+          "term": "turn right",
+          "meaning": "to go to your right side",
+          "example": "Turn right at the traffic lights."
+        },
+        {
+          "key": "platform",
+          "term": "platform",
+          "meaning": "the place where you get on a train",
+          "example": "The train leaves from platform three."
+        },
+        {
+          "key": "departure",
+          "term": "departure",
+          "meaning": "the time when a train or plane leaves",
+          "example": "The departure is at nine."
+        },
+        {
+          "key": "luggage",
+          "term": "luggage",
+          "meaning": "the bags that you take when you travel",
+          "example": "My luggage is very heavy."
+        },
+        {
+          "key": "map",
+          "term": "map",
+          "meaning": "a drawing of roads and places",
+          "example": "Let me check the map."
+        },
+        {
+          "key": "arrive",
+          "term": "arrive",
+          "meaning": "to reach a place",
+          "example": "We arrive in Paris at noon."
+        },
+        {
+          "key": "miss",
+          "term": "miss",
+          "meaning": "to be too late for something",
+          "example": "Run, or you will miss the train."
+        }
+      ]
+    },
+    {
+      "slug": "a2-health-and-body",
+      "title": "Health and body",
+      "level": "A2",
+      "description": "Say what hurts and talk to a doctor.",
+      "order": 5,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "headache",
+          "term": "headache",
+          "meaning": "a pain in your head",
+          "example": "I have a bad headache today."
+        },
+        {
+          "key": "medicine",
+          "term": "medicine",
+          "meaning": "something that you take when you are ill",
+          "example": "Take this medicine after dinner."
+        },
+        {
+          "key": "appointment",
+          "term": "appointment",
+          "meaning": "a fixed time to see someone",
+          "example": "I have an appointment with the doctor."
+        },
+        {
+          "key": "tired",
+          "term": "tired",
+          "meaning": "needing rest or sleep",
+          "example": "She looks tired after work."
+        },
+        {
+          "key": "rest",
+          "term": "rest",
+          "meaning": "to stop working for a time",
+          "example": "You should rest for an hour."
+        },
+        {
+          "key": "exercise",
+          "term": "exercise",
+          "meaning": "activity that makes your body strong",
+          "example": "Exercise is good for your body."
+        },
+        {
+          "key": "healthy",
+          "term": "healthy",
+          "meaning": "strong and not ill",
+          "example": "Fruit and vegetables keep you healthy."
+        },
+        {
+          "key": "pain",
+          "term": "pain",
+          "meaning": "a bad feeling in your body",
+          "example": "He has a pain in his back."
+        },
+        {
+          "key": "doctor",
+          "term": "doctor",
+          "meaning": "a person who helps people who are ill",
+          "example": "The doctor gave me some advice."
+        },
+        {
+          "key": "recover",
+          "term": "recover",
+          "meaning": "to become well again",
+          "example": "It takes a week to recover from a cold."
+        }
+      ]
+    },
+    {
+      "slug": "a2-work-and-study",
+      "title": "Work and study",
+      "level": "A2",
+      "description": "Talk about your job, your tasks and your training.",
+      "order": 6,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "office",
+          "term": "office",
+          "meaning": "a place where people work at desks",
+          "example": "She works in a small office."
+        },
+        {
+          "key": "meeting",
+          "term": "meeting",
+          "meaning": "a time when people talk about work",
+          "example": "The meeting starts at ten."
+        },
+        {
+          "key": "task",
+          "term": "task",
+          "meaning": "a piece of work that you must do",
+          "example": "This task takes about an hour."
+        },
+        {
+          "key": "report",
+          "term": "report",
+          "meaning": "a piece of writing about your work",
+          "example": "I finished the report last night."
+        },
+        {
+          "key": "training",
+          "term": "training",
+          "meaning": "teaching for a job or a skill",
+          "example": "New staff get two weeks of training."
+        },
+        {
+          "key": "apply",
+          "term": "apply",
+          "meaning": "to ask for a job in writing",
+          "example": "I want to apply for that job."
+        },
+        {
+          "key": "skill",
+          "term": "skill",
+          "meaning": "something that you can do well",
+          "example": "Writing is a useful skill."
+        },
+        {
+          "key": "part-time",
+          "term": "part-time",
+          "meaning": "working only some hours each week",
+          "example": "He has a part-time job."
+        },
+        {
+          "key": "manager",
+          "term": "manager",
+          "meaning": "the person in charge of a team",
+          "example": "My manager is very patient."
+        },
+        {
+          "key": "experience",
+          "term": "experience",
+          "meaning": "knowledge that comes from doing something",
+          "example": "She has five years of experience."
+        }
+      ]
+    },
+    {
+      "slug": "a2-free-time",
+      "title": "Free time",
+      "level": "A2",
+      "description": "Talk about hobbies and things you enjoy.",
+      "order": 7,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "hobby",
+          "term": "hobby",
+          "meaning": "something that you do for fun",
+          "example": "My hobby is taking photos."
+        },
+        {
+          "key": "prefer",
+          "term": "prefer",
+          "meaning": "to like one thing more than another",
+          "example": "I prefer tea to coffee."
+        },
+        {
+          "key": "enjoy",
+          "term": "enjoy",
+          "meaning": "to get pleasure from something",
+          "example": "We enjoy walking in the park."
+        },
+        {
+          "key": "join",
+          "term": "join",
+          "meaning": "to become part of a group",
+          "example": "Do you want to join our club?"
+        },
+        {
+          "key": "club",
+          "term": "club",
+          "meaning": "a group of people with one interest",
+          "example": "The chess club meets on Fridays."
+        },
+        {
+          "key": "member",
+          "term": "member",
+          "meaning": "a person who is in a group",
+          "example": "She is a member of the team."
+        },
+        {
+          "key": "competition",
+          "term": "competition",
+          "meaning": "an event where people try to win",
+          "example": "He won a singing competition."
+        },
+        {
+          "key": "concert",
+          "term": "concert",
+          "meaning": "an event where people play music",
+          "example": "We have tickets for the concert."
+        },
+        {
+          "key": "outdoor",
+          "term": "outdoor",
+          "meaning": "happening outside a building",
+          "example": "They like outdoor games."
+        },
+        {
+          "key": "relax",
+          "term": "relax",
+          "meaning": "to rest and feel calm",
+          "example": "I relax by listening to music."
+        }
+      ]
+    },
+    {
+      "slug": "a2-describing-people",
+      "title": "Describing people",
+      "level": "A2",
+      "description": "Describe what people look like and how they behave.",
+      "order": 8,
+      "source": "reviewed",
+      "words": [
+        {
+          "key": "friendly",
+          "term": "friendly",
+          "meaning": "kind and easy to talk to",
+          "example": "Our neighbour is very friendly."
+        },
+        {
+          "key": "quiet",
+          "term": "quiet",
+          "meaning": "not talking very much",
+          "example": "He is quiet but very kind."
+        },
+        {
+          "key": "funny",
+          "term": "funny",
+          "meaning": "making people laugh",
+          "example": "My uncle tells funny stories."
+        },
+        {
+          "key": "patient",
+          "term": "patient",
+          "meaning": "able to wait without getting angry",
+          "example": "A good teacher is patient."
+        },
+        {
+          "key": "tall",
+          "term": "tall",
+          "meaning": "having a long body from head to foot",
+          "example": "His brother is very tall."
+        },
+        {
+          "key": "curly",
+          "term": "curly",
+          "meaning": "having hair in curves or rings",
+          "example": "She has long curly hair."
+        },
+        {
+          "key": "beard",
+          "term": "beard",
+          "meaning": "hair that grows on a man's face",
+          "example": "He has a short grey beard."
+        },
+        {
+          "key": "polite",
+          "term": "polite",
+          "meaning": "behaving in a nice and correct way",
+          "example": "Always be polite to guests."
+        },
+        {
+          "key": "shy",
+          "term": "shy",
+          "meaning": "nervous about talking to people",
+          "example": "The boy is too shy to answer."
+        },
+        {
+          "key": "similar",
+          "term": "similar",
+          "meaning": "almost the same",
+          "example": "The two sisters look very similar."
+        }
       ]
     }
   ]
