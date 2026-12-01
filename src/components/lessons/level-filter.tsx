@@ -52,8 +52,10 @@ export function LevelFilter({ selected }: { selected: LevelCode | null }) {
                 <span
                   className={cn(
                     "text-xs font-normal",
+                    // Full opacity on the filled chip: /80 measured ~3.8:1 and
+                    // failed WCAG 1.4.3. Solid foreground is ~5.1:1.
                     isCurrent
-                      ? "text-primary-foreground/80"
+                      ? "text-primary-foreground"
                       : "text-muted-foreground",
                   )}
                 >
