@@ -2,37 +2,55 @@
 
 ## GitHub
 - Repository: https://github.com/uranium89/open-english.git
-- GitHub CLI (`gh`): not installed in this environment. **Gap logged in `ai-team/RISKS.md`.** Fall back to local commits until `gh` is available.
-- Project board / milestone: not configured (offline).
+- GitHub CLI (`gh`): not installed. Fall back to local commits until available.
 - Default branch: `main`.
 
-## Guardrails (business interview — unattended: only the original request is known)
+## Guardrails (unattended: only original request known)
 - Original request: "I want to build an english learning app for everyone."
-- Target users: UNKNOWN (assumed: learners of all levels, worldwide).
-- Expected users at launch / in a year: UNKNOWN.
-- Monthly budget for hosting and paid services: UNKNOWN.
-- Personal data / payments / sensitive data: UNKNOWN.
-- User countries/regions: UNKNOWN.
-- Deadline for first usable version: UNKNOWN.
-- Maintainer after launch / existing systems: UNKNOWN.
-- UI references / brand / logo / colors / feeling / device mix / designer: UNKNOWN.
-
-Every decision that depends on an `UNKNOWN` guardrail is treated as 🔴 (High) until the stakeholder answers.
+- All other guardrails UNKNOWN → any decision depending on them is 🔴.
 
 ## Team
-- product-owner (strong)
-- architect (strong)
-- coder (fast) — single coder mode until architecture decides
-- tester (fast)
-- devsecops (strong)
-- reviewer (strong)
-- ui-designer (strong) — enabled (product has a UI)
+- Mode: **fullstack + ui-designer** (product has a UI; ui-designer enabled).
+- Roles: product-owner, architect, coder (fullstack), ui-designer, tester, devsecops, reviewer.
 
-## Stack
-- TBD by architect (🔴: depends on UNKNOWN guardrails such as budget, scale, data).
+## Stack (recommended defaults)
+- Framework: Next.js 14 (App Router) + TypeScript.
+- Styling: Tailwind CSS.
+- UI components: shadcn/ui (Radix primitives) — well-known, accessible, themeable.
+- ORM: Prisma.
+- Database: SQLite for local dev; Postgres for production (🔴 hosting/data decision).
+- Auth: NextAuth.js, email + password with bcrypt hashing (🔴; stakeholder may switch to magic link/SSO).
+- Testing: Vitest (unit), Playwright (e2e).
+- Lint: ESLint + TypeScript strict.
+
+Risk: 🔴 for data/auth/hosting/scale/budget dependencies; 🟢 for framework/tooling defaults.
 
 ## Folder Structure
-- TBD by architect.
+```
+src/
+  app/            # routes, layouts, pages
+  components/     # shared UI (shadcn/ui + custom)
+  lib/            # utils, db client, auth config
+  server/         # server actions / API handlers
+  styles/         # global css, tokens
+prisma/
+  schema.prisma
+tests/
+  unit/
+  e2e/
+ai-team/          # process artifacts
+```
 
 ## Quality Gates
-- TBD by devsecops.
+- Build: `npm run build`
+- Lint: `npm run lint` (eslint + `tsc --noEmit`)
+- Test: `npm run test` (vitest) + `npm run test:e2e` (playwright)
+- Accessibility: axe scan on base layout (S-001).
+- Security (dependencies): `npm audit --audit-level=high` (osv-scanner `osv-scanner --lockfile package-lock.json` once lockfile exists).
+- Security (secrets): `gitleaks detect --source . --no-git` (run in CI and pre-commit).
+- Security (SAST): `semgrep scan --config p/typescript --config p/nextjs .` (run in CI).
+- Security (containers, when Dockerfile added): `trivy image <image>` + `trivy fs .`.
+- CI: none yet in repo; add `.github/workflows/quality.yml` running build/lint/test/audit/gitleaks/semgrep when scaffolding lands. gh unavailable → local commits.
+## Decisions
+- ADRs in `ai-team/adr/`.
+- 🔴 decision briefs in `ai-team/decisions/` (need stakeholder input).
