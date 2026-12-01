@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { SourceBadge } from "@/components/lessons/source-badge";
 import { WordToggle } from "@/components/lessons/word-toggle";
 import { Button } from "@/components/ui/button";
 
@@ -48,9 +49,12 @@ export function LessonView({ lesson }: { lesson: LessonViewModel }) {
           Back to lesson catalog
         </Link>
 
-        <p className="mt-4 text-sm font-medium uppercase tracking-wide text-accent">
-          {isLevelCode(lesson.level) ? levelName(lesson.level) : lesson.level}
-        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <p className="text-sm font-medium uppercase tracking-wide text-accent">
+            {isLevelCode(lesson.level) ? levelName(lesson.level) : lesson.level}
+          </p>
+          <SourceBadge source={lesson.source} />
+        </div>
         <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
           {lesson.title}
         </h1>

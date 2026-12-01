@@ -13,6 +13,7 @@ const lessons: LessonSummary[] = [
     description: "Say hello",
     level: "A1",
     wordCount: 8,
+    source: "sample",
   },
   {
     id: "l2",
@@ -21,6 +22,7 @@ const lessons: LessonSummary[] = [
     description: null,
     level: "B1",
     wordCount: 10,
+    source: "sample",
   },
 ];
 
