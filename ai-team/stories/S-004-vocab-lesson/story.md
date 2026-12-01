@@ -1,4 +1,4 @@
-Status: In Review
+Status: Done
 Priority: high
 Risk: low
 Type: feature
@@ -61,8 +61,13 @@ AC 8 is not decoration. `prisma/seed.ts` currently does `deleteMany` + `createMa
 - [x] Migration committed; `prisma migrate deploy` from clean DB works (`20261201134214_add_progress_and_stable_words`, exercised by every integration-suite run).
 - [x] Screenshots: lesson mid-progress, lesson complete, mobile view.
 - [x] Security note: authorisation check that user A cannot read or write user B's progress — `security.md` plus four integration tests.
-- [ ] PR from `story/S-004-vocab-lesson`, `Closes #4`, CI green on PR, `main` green after merge.
-- [ ] BACKLOG.md and story file updated to Done.
+- [x] PR from `story/S-004-vocab-lesson`, `Closes #4`, CI green on PR, `main` green after merge.
+- [x] BACKLOG.md and story file updated to Done.
+
+Delivered: PR [#12](https://github.com/uranium89/open-english/pull/12), squash-merged as
+`313882b` with the title `feat(S-004): complete a vocabulary lesson`. CI green on the PR
+(lint/test/build/audit, semgrep, gitleaks; deploy skipped by design) and re-checked green
+on `main` after the merge. Issue #4 closed by the merge.
 
 ## Open questions — answered at kickoff (Product Owner, 2026-12-01)
 

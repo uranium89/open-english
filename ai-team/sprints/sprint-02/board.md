@@ -9,7 +9,7 @@ Sprint DoD: `plan.md` § Sprint Definition of Done.
 | Story | State | Owner | Started | Merged | Note |
 |---|---|---|---|---|---|
 | S-003 catalog | **Done** | Tech Lead | 2026-12-01 | 2026-12-01 | PR #9; CI green on main |
-| S-004 vocabulary lesson | To Do | Tech Lead | — | — | Coding gated on S-003 merged |
+| S-004 vocabulary lesson | **Done** | Tech Lead | 2026-12-01 | 2026-12-01 | PR #12; CI green on main |
 | S-005 practice | Not committed | — | — | — | Pull only if both merge green by 2026-12-03 |
 | S-006 progress | Out | — | — | — | Sprint 3 |
 
