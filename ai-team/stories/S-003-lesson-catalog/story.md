@@ -1,4 +1,4 @@
-Status: In Review
+Status: Done
 Priority: high
 Risk: low
 Type: feature
@@ -54,9 +54,13 @@ Out of scope (explicit non-goals):
 - [x] Migration committed and `prisma migrate deploy` works from a clean database.
 - [x] Screenshots: catalog desktop + mobile, plus one empty state.
 - [x] Accessibility: keyboard pass on the filter, headings correct — noted in `review.md`.
-- [ ] PR from `story/S-003-lesson-catalog`, `Closes #3`, all CI checks green on the PR.
-- [ ] `main` re-checked green after merge.
-- [ ] BACKLOG.md and this story file updated to Done.
+- [x] PR from `story/S-003-lesson-catalog`, `Closes #3`, all CI checks green on the PR.
+- [x] `main` re-checked green after merge.
+- [x] BACKLOG.md and this story file updated to Done.
+
+Delivered: PR [#9](https://github.com/uranium89/open-english/pull/9), squash-merged as
+`e790df3`. CI green on the PR (lint/test/build/audit, semgrep, gitleaks; deploy skipped
+by design) and re-checked green on `main` after the merge. Issue #3 closed by the merge.
 
 ## Decisions closed at Sprint 2 kickoff (2026-12-01)
 
