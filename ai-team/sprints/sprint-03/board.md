@@ -10,7 +10,7 @@ Plan: `plan.md`. Sprint DoD: `PROCESS.md` § Sprint Done includes the release.
 |---|---|---|---|
 | #16 release pipeline | **In Review — green, awaiting merge** | Backend Lead | MERGEABLE, 5 checks pass, deploy skipped by design |
 | S-007 (#14) content | **In Progress — conditional review** | Product Owner | 2 blockers (M1, M2); 120 words drafted, not promoted |
-| S-005 (#6) practice | **In Progress** | Tech Lead | schema + migration + `src/lib/practice/` already on disk |
+| S-005 (#6) practice | **Done** | Tech Lead | PR #17 merged, main green, released in v0.3.0 |
 | S-006 progress | Out | — | Sprint 4; streak needs named tests first |
 
 ## The only thing that converts work into a release

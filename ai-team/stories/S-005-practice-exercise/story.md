@@ -1,4 +1,4 @@
-Status: In Review
+Status: Done
 Priority: medium
 Risk: low
 Type: feature
@@ -49,8 +49,14 @@ Out of scope (explicit non-goals):
 - [x] Unit tests: option generation has exactly one correct and no duplicate distractors; scoring; answer key not present in the client payload before submit.
 - [x] `npm run lint`, `npm run test`, `npm run build` pass locally.
 - [x] Migration committed; screenshots of correct feedback, wrong feedback, and final score (`20261201135200_add_practice_attempts`).
-- [ ] PR from `story/S-005-practice-exercise`, `Closes #6`, CI green on PR, `main` green after merge.
-- [ ] BACKLOG.md and story file updated to Done.
+- [x] PR from `story/S-005-practice-exercise`, `Closes #6`, CI green on PR, `main` green after merge.
+
+Delivered: PR [#17](https://github.com/uranium89/open-english/pull/17), squash-merged as
+`1dad467` with `feat(S-005): practice exercise with instant feedback`. CI green on the PR
+(lint/test/build/audit, PR-title gate, semgrep, gitleaks; deploy skipped by design),
+re-checked green on `main` after the merge, and the release job cut **v0.3.0** from it.
+Issue #6 closed by the merge.
+- [x] BACKLOG.md and story file updated to Done.
 
 ## Open questions — adopted at implementation (2026-12-01)
 
