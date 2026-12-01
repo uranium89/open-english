@@ -43,9 +43,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: semgrep/semgrep-action@v1
+      - uses: actions/setup-python@v5
         with:
-          config: >-
-            p/typescript
-            p/nextjs
-            p/secrets
+          python-version: "3.12"
+      # semgrep-action@v1 is deprecated and archived. Run the CLI at a pinned
+      # version so CI matches a local `semgrep scan` with the same rules.
+      - run: pipx install semgrep==1.180.0
+      - run: >
+          semgrep scan --error --metrics=off
+          --config p/typescript --config p/nextjs --config p/secrets .

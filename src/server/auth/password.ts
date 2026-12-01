@@ -8,8 +8,9 @@ export const BCRYPT_COST = 12;
  * still performs a bcrypt comparison, keeping timing close to a wrong password.
  * This is not a real account password.
  */
+// Not a credential: a fixed cost-12 hash of a throwaway string.
 const DUMMY_HASH =
-  "$2b$12$zl6w9yRYFfl2QpSTnajcb.yDaJSnwaq4NbLf0NrDb9oSxqGGSYxny";
+  "$2b$12$zl6w9yRYFfl2QpSTnajcb.yDaJSnwaq4NbLf0NrDb9oSxqGGSYxny"; // nosemgrep: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
 
 export function hashPassword(password: string): Promise<string> {
   return hash(password, BCRYPT_COST);
