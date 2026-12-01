@@ -19,6 +19,7 @@ function lesson(
     description: null,
     level,
     wordCount,
+    source: "sample",
   };
 }
 

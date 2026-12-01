@@ -16,6 +16,7 @@ function lesson(overrides: Partial<LessonViewModel> = {}): LessonViewModel {
     title: "Greetings and introductions",
     level: "A1",
     description: "Sample lesson: say hello.",
+    source: "sample",
     words: [
       {
         id: "w1",
@@ -113,6 +114,15 @@ describe("LessonView", () => {
     expect(screen.getByText("3 of 3 learned")).toBeInTheDocument();
     const words = within(screen.getByRole("list"));
     expect(words.getAllByRole("button", { pressed: true })).toHaveLength(3);
+  });
+
+  it("tells the learner whether the lesson is sample or reviewed", () => {
+    const { unmount } = render(<LessonView lesson={lesson()} />);
+    expect(screen.getByText("Sample content")).toBeInTheDocument();
+    unmount();
+
+    render(<LessonView lesson={lesson({ source: "reviewed" })} />);
+    expect(screen.getByText("Reviewed content")).toBeInTheDocument();
   });
 
   it("has no serious or critical axe violations", async () => {

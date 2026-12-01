@@ -70,6 +70,13 @@ function LevelSection({
       <h2 id={headingId} className="text-2xl font-semibold">
         {group.label}
       </h2>
+      {group.lessons.length > 0 &&
+      group.lessons.every((lesson) => lesson.source !== "reviewed") ? (
+        <p className="mt-2 text-sm text-muted-foreground">
+          Sample lessons only — reviewed content is still being written for this
+          level.
+        </p>
+      ) : null}
       {group.lessons.length > 0 ? (
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {group.lessons.map((lesson) => (
