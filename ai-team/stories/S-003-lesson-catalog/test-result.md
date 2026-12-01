@@ -97,6 +97,12 @@ and the file's `note` says it is placeholder content.
 ## Manual / browser checks (Playwright + axe, production build on :3210)
 
 - `axe.run` on `/lessons` — **0 violations** (all impacts), re-run after the spec deltas.
+- **Contrast re-check (post-merge):** with `color-contrast` *enabled* (real Chromium,
+  not jsdom), `/lessons`, `?level=A1` and `?level=C1` all reported one serious
+  violation: the selected chip's label line at `text-primary-foreground/80` measured
+  ~3.8:1 on the blue fill. Fixed to full `text-primary-foreground` (~5.1:1) in the
+  follow-up commit; all four views (desktop + 390px) are now 0 violations with
+  contrast enabled. The ui-spec's claim that `/80` still met 4.5:1 was wrong.
 - Keyboard pass: Tab order goes Skip link → header links → **All levels → A1 → A2 →
   B1 → B2 → C1 → C2**, every option a link with the right `?level=` href.
   Focused element computed `box-shadow` carries the ring (`ring-2` + offset) —
