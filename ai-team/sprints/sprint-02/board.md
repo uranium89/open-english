@@ -53,3 +53,6 @@ The contrast bug is the one honest warning here: PR #9 was green with the axe
 Sprint 1 lesson repeating at a smaller scale — the check was green, the thing was
 not. Rule going forward: accessibility evidence must name which rules ran, and
 "green" with a rule disabled is not a pass.
+- 2026-12-01 — Scrum loop documented in `ai-team/SCRUM.md` (each stage, owner,
+  evidence, cadence) and the two empty ceremonies scheduled in OpenBot: Daily Scrum
+  weekdays 09:00, Sprint 2 Review + Retro on 2026-12-07 16:00.

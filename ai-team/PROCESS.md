@@ -1,5 +1,8 @@
 # Delivery Process
 
+How the whole Scrum loop runs, staged by stage with owners and evidence, is in
+`ai-team/SCRUM.md`. This file holds the delivery rules inside a sprint.
+
 ## One PR per user story (enforced from S-002 onward)
 - Every story is delivered on its own branch `story/<ID>-<slug>` and merged to `main` through a Pull Request.
 - The PR title is `<ID>: <title>`; the PR body includes `Closes #<issue>` so the story's GitHub Issue is linked and auto-closed on merge.
