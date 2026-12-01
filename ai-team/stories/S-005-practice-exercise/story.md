@@ -1,8 +1,8 @@
-Status: Ready
+Status: In Review
 Priority: medium
 Risk: low
 Type: feature
-Sprint: 3 (tentative)
+Sprint: 3
 
 # S-005: Practice exercise with instant feedback
 
@@ -45,16 +45,21 @@ Out of scope (explicit non-goals):
 
 ## Definition of Done
 
-- [ ] Acceptance criteria 1–6 pass, evidence in `test-result.md`.
-- [ ] Unit tests: option generation has exactly one correct and no duplicate distractors; scoring; answer key not present in the client payload before submit.
-- [ ] `npm run lint`, `npm run test`, `npm run build` pass locally.
-- [ ] Migration committed; screenshots of correct feedback, wrong feedback, and final score.
+- [x] Acceptance criteria 1–6 pass, evidence in `test-result.md`.
+- [x] Unit tests: option generation has exactly one correct and no duplicate distractors; scoring; answer key not present in the client payload before submit.
+- [x] `npm run lint`, `npm run test`, `npm run build` pass locally.
+- [x] Migration committed; screenshots of correct feedback, wrong feedback, and final score (`20261201135200_add_practice_attempts`).
 - [ ] PR from `story/S-005-practice-exercise`, `Closes #6`, CI green on PR, `main` green after merge.
 - [ ] BACKLOG.md and story file updated to Done.
 
-## Open questions
-1. **One question per word, or repeat until right?** Proposal: one per word, matching AC 4's simple score.
-2. **Where does practice live** — a section of the lesson page, or its own route? Proposal: own route `/lessons/[slug]/practice`, so it can be resumed or linked.
+## Open questions — adopted at implementation (2026-12-01)
+
+1. **One question per word.** Implemented as proposed: one question per lesson
+   word, `correct / total` score, no repeat-until-right loop.
+2. **Own route.** `/lessons/[slug]/practice`, reached from a "Practise these
+   words" button on the lesson page.
+
+Both are reversible; neither needs a Product Owner decision to change later.
 
 ## Dependencies / risks
 - Depends on S-003 (`Word`, level grouping) and S-004 (per-user context).

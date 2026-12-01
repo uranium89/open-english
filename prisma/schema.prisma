@@ -25,6 +25,7 @@ model User {
   sessions      Session[]
   wordProgress  WordProgress[]
   completions   LessonCompletion[]
+  practiceAttempts PracticeAttempt[]
 }
 
 model Account {
@@ -73,6 +74,7 @@ model Lesson {
   order       Int     @default(0)
   words       Word[]
   completions LessonCompletion[]
+  practiceAttempts PracticeAttempt[]
 
   @@index([level, order])
 }
@@ -119,4 +121,19 @@ model LessonCompletion {
 
   @@unique([userId, lessonId])
   @@index([userId])
+}
+
+// Practice activity (S-005). S-006 reads it to count practice days; the
+// per-question detail is not stored — the score is what progress needs.
+model PracticeAttempt {
+  id        String   @id @default(cuid())
+  userId    String
+  lessonId  String
+  score     Int
+  total     Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }

@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { WordToggle } from "@/components/lessons/word-toggle";
+import { Button } from "@/components/ui/button";
+
 import type { LessonView as LessonViewModel } from "@/server/lessons/progress";
 import { isLevelCode, levelName } from "@/lib/lessons/levels";
 
@@ -74,6 +76,14 @@ export function LessonView({ lesson }: { lesson: LessonViewModel }) {
         <h2 className="mt-8 text-xl font-semibold">
           Words in this lesson
         </h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Ready to test yourself? The practice set uses these words.
+        </p>
+        <Button asChild variant="outline" className="mt-3">
+          <Link href={`/lessons/${lesson.slug}/practice`}>
+            Practise these words
+          </Link>
+        </Button>
         <ul className="mt-4 space-y-4">
           {words.map((word) => (
             <li
