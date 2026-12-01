@@ -52,6 +52,10 @@ empty next to a level that has twelve.
 5. Unreviewed content never reaches `lessons.json`. The `source` field makes an
    unreviewed lesson impossible to mistake for real content at runtime.
 
+The eight sample lessons shipped before the ten-word rule are 8 words each; the
+seed validates that legacy shape explicitly until they are replaced. Reviewed
+content is exactly 10 words.
+
 ### Words are identified by `key`, not by `term`
 
 Every word carries an authored `key` (lowercase words joined by dashes, unique
