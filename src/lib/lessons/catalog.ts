@@ -8,6 +8,8 @@ export type LessonSummary = {
   description: string | null;
   level: string;
   wordCount: number;
+  /** "reviewed" passed the CONTENT.md checklist; anything else is sample. */
+  source: string;
 };
 
 export type LevelGroup = {

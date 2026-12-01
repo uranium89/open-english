@@ -27,6 +27,7 @@ export type LessonView = {
   title: string;
   level: string;
   description: string | null;
+  source: string;
   words: LessonWordView[];
   learnedCount: number;
   totalCount: number;
@@ -102,6 +103,7 @@ export async function getLessonForUser(
       title: true,
       level: true,
       description: true,
+      source: true,
       words: {
         orderBy: [{ order: "asc" }, { term: "asc" }],
         select: { id: true, term: true, meaning: true, example: true },
@@ -134,6 +136,7 @@ export async function getLessonForUser(
     title: lesson.title,
     level: lesson.level,
     description: lesson.description,
+    source: lesson.source,
     words,
     learnedCount,
     totalCount: words.length,
