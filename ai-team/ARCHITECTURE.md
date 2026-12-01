@@ -14,7 +14,7 @@
 - Roles: product-owner, architect, coder (fullstack), ui-designer, tester, devsecops, reviewer.
 
 ## Stack (recommended defaults)
-- Framework: Next.js 14 (App Router) + TypeScript.
+- Framework: Next.js 16 (App Router) + React 19 + TypeScript (upgraded per DEC-001).
 - Styling: Tailwind CSS.
 - UI components: shadcn/ui (Radix primitives) — well-known, accessible, themeable.
 - ORM: Prisma.
